@@ -17,7 +17,7 @@ from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from detection.engine import is_internal, parse, run_rules  # noqa: E402
+from detection.engine import TIER1, TIER2, is_internal, parse, run_rules  # noqa: E402
 
 
 def binned(events, span_s):
@@ -56,7 +56,7 @@ def fixed_bin_alerts(events) -> set[tuple[str, str]]:
 def compare(dataset: Path) -> dict:
     gt = json.loads((dataset / "ground_truth.json").read_text())
     events = parse(dataset / "auth.log")
-    rolling = {(a.rule, a.src_ip) for a in run_rules(events)}
+    rolling = {(a.rule, a.src_ip) for a in run_rules(events, rules=TIER1 + TIER2)}
     fixed = fixed_bin_alerts(events)
     ip2c = {ip: n for n, c in gt["campaigns"].items() for ip in c["src_ips"]}
     return {
@@ -74,7 +74,7 @@ def straddle_demo() -> dict:
     from detection.engine import LogEvent
     t0 = datetime(2026, 12, 3, 14, 3, 30, tzinfo=timezone.utc)
     ev = [LogEvent(t0 + timedelta(seconds=30 * i), "Failed", "root", "192.0.2.99") for i in range(5)]
-    return {"rolling_fires": any(a.rule == "ssh_brute_force" for a in run_rules(ev)),
+    return {"rolling_fires": any(a.rule == "ssh_brute_force" for a in run_rules(ev, rules=TIER1 + TIER2)),
             "fixed_bin_fires": ("ssh_brute_force", "192.0.2.99") in fixed_bin_alerts(ev)}
 
 
@@ -96,7 +96,7 @@ def shift_sweep(dataset: Path) -> dict:
     misses, camp_miss = defaultdict(int), defaultdict(int)
     for m in range(60):
         ev = [replace(e, ts=e.ts + timedelta(minutes=m)) for e in base]
-        rolling = {(a.rule, a.src_ip) for a in run_rules(ev)}
+        rolling = {(a.rule, a.src_ip) for a in run_rules(ev, rules=TIER1 + TIER2)}
         fixed = fixed_bin_alerts(ev)
         for rule, ip in rolling - fixed:
             misses[f"{rule} [{ip2c[ip]}]"] += 1

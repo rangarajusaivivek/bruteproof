@@ -51,3 +51,24 @@ fields:
 falsepositives:
   - Remote staff logging in from home or travel IPs (expected; context for the correlation).
 level: informational
+---
+title: SSH Failed Password From External Source
+id: 7015b0a3-a4ee-5b0a-a8ac-df3403ac0c56
+name: ssh_failed_password_external
+status: experimental
+description: Base event rule. sshd "Failed password" from outside RFC 1918. Building block for the distributed rules.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    EventType: 'Failed password'
+  internal:
+    src_ip|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+  condition: selection and not internal
+level: informational

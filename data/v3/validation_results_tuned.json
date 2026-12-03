@@ -1,0 +1,772 @@
+{
+  "dataset": "data/v3",
+  "profile": "v3",
+  "seed": 42,
+  "total_events": 424,
+  "rules": [
+    "ssh_brute_force",
+    "password_spraying",
+    "long_window_brute_force",
+    "success_after_failures",
+    "attacker_username",
+    "distributed_account_attack",
+    "distributed_spray",
+    "account_success_after_distributed_failures"
+  ],
+  "tuning": {
+    "spray_allowlist": [
+      "10.8.0.1"
+    ],
+    "page_internal_sources": false,
+    "known_sources_users": 16
+  },
+  "summary": {
+    "TP": 7,
+    "FP": 1,
+    "FN": 0,
+    "TN": 5,
+    "attack_events": 272,
+    "attack_events_covered": 233
+  },
+  "campaigns": {
+    "botnet_root": {
+      "kind": "attack",
+      "events": 86,
+      "src_ips": 40,
+      "rules_fired": [
+        "attacker_username",
+        "distributed_account_attack"
+      ],
+      "first_alert": "2026-12-03T01:03:09+00:00",
+      "latency_s": 93.0,
+      "latency": "1m33s",
+      "events_covered": 82,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    },
+    "benign": {
+      "kind": "benign",
+      "events": 46,
+      "src_ips": 11,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 46,
+      "outcome": "TN"
+    },
+    "benign_remote_workforce": {
+      "kind": "benign",
+      "events": 30,
+      "src_ips": 18,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 30,
+      "outcome": "TN"
+    },
+    "benign_vpn": {
+      "kind": "benign",
+      "events": 24,
+      "src_ips": 1,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 24,
+      "outcome": "TN"
+    },
+    "benign_automation": {
+      "kind": "benign",
+      "events": 45,
+      "src_ips": 1,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 45,
+      "outcome": "TN"
+    },
+    "proxy_spray_compromise": {
+      "kind": "attack",
+      "events": 36,
+      "src_ips": 36,
+      "rules_fired": [
+        "account_success_after_distributed_failures",
+        "distributed_spray"
+      ],
+      "first_alert": "2026-12-03T13:13:37+00:00",
+      "latency_s": 817.0,
+      "latency": "13m37s",
+      "events_covered": 20,
+      "events_before_alert": 16,
+      "outcome": "TP"
+    },
+    "bruteforce": {
+      "kind": "attack",
+      "events": 87,
+      "src_ips": 1,
+      "rules_fired": [
+        "long_window_brute_force",
+        "ssh_brute_force"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "latency_s": 34.0,
+      "latency": "34s",
+      "events_covered": 83,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    },
+    "spray": {
+      "kind": "attack",
+      "events": 30,
+      "src_ips": 1,
+      "rules_fired": [
+        "attacker_username",
+        "password_spraying"
+      ],
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "latency_s": 59.0,
+      "latency": "59s",
+      "events_covered": 28,
+      "events_before_alert": 2,
+      "outcome": "TP"
+    },
+    "slow_bruteforce": {
+      "kind": "attack",
+      "events": 16,
+      "src_ips": 1,
+      "rules_fired": [
+        "long_window_brute_force"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "latency_s": 1504.0,
+      "latency": "25m04s",
+      "events_covered": 7,
+      "events_before_alert": 9,
+      "outcome": "TP"
+    },
+    "spray_compromise": {
+      "kind": "attack",
+      "events": 12,
+      "src_ips": 1,
+      "rules_fired": [
+        "attacker_username",
+        "password_spraying",
+        "success_after_failures"
+      ],
+      "first_alert": "2026-12-03T17:10:00+00:00",
+      "latency_s": 0.0,
+      "latency": "0s",
+      "events_covered": 12,
+      "events_before_alert": 0,
+      "outcome": "TP"
+    },
+    "benign_remote": {
+      "kind": "benign",
+      "events": 4,
+      "src_ips": 1,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 4,
+      "outcome": "TN"
+    },
+    "slow_compromise": {
+      "kind": "attack",
+      "events": 5,
+      "src_ips": 1,
+      "rules_fired": [
+        "success_after_failures"
+      ],
+      "first_alert": "2026-12-03T20:46:27+00:00",
+      "latency_s": 2787.0,
+      "latency": "46m27s",
+      "events_covered": 1,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    },
+    "benign_traveler": {
+      "kind": "benign",
+      "events": 3,
+      "src_ips": 2,
+      "rules_fired": [
+        "account_success_after_distributed_failures"
+      ],
+      "first_alert": "2026-12-03T21:31:50+00:00",
+      "latency_s": 110.0,
+      "latency": "1m50s",
+      "events_covered": 1,
+      "events_before_alert": 2,
+      "outcome": "FP"
+    }
+  },
+  "alerts": [
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.136"
+      ],
+      "first_alert": "2026-12-03T01:03:09+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ubnt'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.110"
+      ],
+      "first_alert": "2026-12-03T01:06:18+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "root"
+      ],
+      "first_alert": "2026-12-03T01:07:16+00:00",
+      "hits": 34,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on root in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.125"
+      ],
+      "first_alert": "2026-12-03T01:07:53+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'user'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.113"
+      ],
+      "first_alert": "2026-12-03T01:11:17+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'user'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.127"
+      ],
+      "first_alert": "2026-12-03T01:13:27+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.132"
+      ],
+      "first_alert": "2026-12-03T01:14:20+00:00",
+      "hits": 2,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'user'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.109"
+      ],
+      "first_alert": "2026-12-03T01:14:46+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.102"
+      ],
+      "first_alert": "2026-12-03T01:16:17+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.105"
+      ],
+      "first_alert": "2026-12-03T01:17:20+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ubnt'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "support"
+      ],
+      "first_alert": "2026-12-03T01:19:22+00:00",
+      "hits": 10,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on support in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.130"
+      ],
+      "first_alert": "2026-12-03T01:20:55+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.122"
+      ],
+      "first_alert": "2026-12-03T01:23:58+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.116"
+      ],
+      "first_alert": "2026-12-03T01:24:08+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "admin"
+      ],
+      "first_alert": "2026-12-03T01:24:08+00:00",
+      "hits": 2,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on admin in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.119"
+      ],
+      "first_alert": "2026-12-03T01:26:06+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ubnt'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "oracle"
+      ],
+      "first_alert": "2026-12-03T01:28:06+00:00",
+      "hits": 3,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on oracle in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.126"
+      ],
+      "first_alert": "2026-12-03T01:29:46+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.103"
+      ],
+      "first_alert": "2026-12-03T01:31:33+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ubnt'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "ubnt"
+      ],
+      "first_alert": "2026-12-03T01:31:33+00:00",
+      "hits": 2,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on ubnt in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.133"
+      ],
+      "first_alert": "2026-12-03T01:31:36+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ubnt'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.140"
+      ],
+      "first_alert": "2026-12-03T01:31:42+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.124"
+      ],
+      "first_alert": "2026-12-03T01:41:43+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'admin'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.131"
+      ],
+      "first_alert": "2026-12-03T01:43:12+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "distributed_account_attack",
+      "key": [
+        "*",
+        "test"
+      ],
+      "first_alert": "2026-12-03T01:43:12+00:00",
+      "hits": 2,
+      "severity": "high",
+      "campaign": "botnet_root",
+      "contributing_ips": 5,
+      "benign_ips_in_alert": 0,
+      "detail": "5 external sources failing on test in 30m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.111"
+      ],
+      "first_alert": "2026-12-03T01:44:45+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'test'"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "203.0.113.101"
+      ],
+      "first_alert": "2026-12-03T01:44:52+00:00",
+      "hits": 1,
+      "severity": "medium",
+      "campaign": "botnet_root",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'user'"
+    },
+    {
+      "rule": "ssh_brute_force",
+      "key": [
+        "10.0.5.20",
+        "svc_report"
+      ],
+      "first_alert": "2026-12-03T10:33:55+00:00",
+      "hits": 41,
+      "severity": "low",
+      "campaign": "benign_automation",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
+      "detail": ">= 5 failures for svc_report in 5m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "10.0.5.20",
+        "svc_report"
+      ],
+      "first_alert": "2026-12-03T10:38:50+00:00",
+      "hits": 36,
+      "severity": "low",
+      "campaign": "benign_automation",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
+      "detail": ">= 10 failures for svc_report in 60m"
+    },
+    {
+      "rule": "distributed_spray",
+      "key": [
+        "*"
+      ],
+      "first_alert": "2026-12-03T13:13:37+00:00",
+      "hits": 20,
+      "severity": "high",
+      "campaign": "proxy_spray_compromise",
+      "contributing_ips": 10,
+      "benign_ips_in_alert": 0,
+      "detail": "10 accounts / 10 external sources with unresolved failures in 30m"
+    },
+    {
+      "rule": "account_success_after_distributed_failures",
+      "key": [
+        "198.51.100.136",
+        "carol"
+      ],
+      "first_alert": "2026-12-03T13:29:24+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "proxy_spray_compromise",
+      "contributing_ips": 3,
+      "benign_ips_in_alert": 0,
+      "detail": "login as carol from a new source after failures from 2 external sources in 60m"
+    },
+    {
+      "rule": "ssh_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "hits": 83,
+      "severity": "high",
+      "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": ">= 5 failures for root in 5m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:03:11+00:00",
+      "hits": 78,
+      "severity": "medium",
+      "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": ">= 10 failures for root in 60m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "hits": 12,
+      "severity": "medium",
+      "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ec2-user'"
+    },
+    {
+      "rule": "password_spraying",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:35:02+00:00",
+      "hits": 20,
+      "severity": "high",
+      "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "192.0.2.77",
+        "oracle"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "hits": 7,
+      "severity": "medium",
+      "campaign": "slow_bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": ">= 10 failures for oracle in 60m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "198.51.100.77"
+      ],
+      "first_alert": "2026-12-03T17:10:00+00:00",
+      "hits": 7,
+      "severity": "medium",
+      "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'gitlab'"
+    },
+    {
+      "rule": "password_spraying",
+      "key": [
+        "198.51.100.77"
+      ],
+      "first_alert": "2026-12-03T17:14:27+00:00",
+      "hits": 2,
+      "severity": "high",
+      "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "198.51.100.77",
+        "sales"
+      ],
+      "first_alert": "2026-12-03T17:15:29+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "login as sales after 11 failures from this source in 60m"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "203.0.113.200",
+        "henry"
+      ],
+      "first_alert": "2026-12-03T19:20:22+00:00",
+      "hits": 1,
+      "severity": "low",
+      "campaign": "benign_remote",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
+      "detail": "login as henry after 3 failures from this source in 60m (known source for user)"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "192.0.2.150",
+        "deploy"
+      ],
+      "first_alert": "2026-12-03T20:46:27+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "slow_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "login as deploy after 4 failures from this source in 60m"
+    },
+    {
+      "rule": "account_success_after_distributed_failures",
+      "key": [
+        "192.0.2.61",
+        "emp05"
+      ],
+      "first_alert": "2026-12-03T21:31:50+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "benign_traveler",
+      "contributing_ips": 2,
+      "benign_ips_in_alert": 2,
+      "detail": "login as emp05 from a new source after failures from 2 external sources in 60m"
+    }
+  ],
+  "low_severity_tickets": 3,
+  "benign_margins": {
+    "rule1_max_failures_per_account_5m": 6,
+    "rule2_max_distinct_accounts_per_ip_10m": 12,
+    "rule3_max_failures_per_account_60m": 45,
+    "rule4_max_failures_before_external_success_60m": 3
+  }
+}

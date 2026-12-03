@@ -1,0 +1,38 @@
+# Detection-as-code CI: every push regenerates the datasets, checks they are
+# byte-identical to the committed checksums, runs the unit + regression tests,
+# re-scores every rule set, converts the Sigma rules, and rebuilds the Splunk app.
+name: detections
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pytest pyyaml pysigma pysigma-backend-splunk
+      - name: Regenerate datasets (seed 42) and verify reproducibility
+        run: |
+          python generator/generate_auth_log.py --profile v1 --out data/v1
+          python generator/generate_auth_log.py --profile v2 --out data/v2
+          python generator/generate_auth_log.py --profile v3 --out data/v3 --windows
+          sha256sum -c data/CHECKSUMS.sha256
+      - name: Unit + regression tests
+        run: python -m pytest -q tests
+      - name: Score every rule set (gates live in tests/test_v3.py)
+        run: |
+          python validate_rules.py data/v1 --rules tier1 --quiet
+          python validate_rules.py data/v2 --rules tier12 --tuned --quiet
+          python validate_rules.py data/v3 --tuned --quiet
+      - name: Sigma -> SPL (fails if any rule stops converting)
+        run: python sigma/convert.py
+      - name: Build Splunk app
+        run: python splunk/build_app.py
+      - name: Ablation + incidents
+        run: python benchmark/ablation.py data/v3
+      - name: Response benchmark (20 seeds, smoke)
+        run: python benchmark/robustness.py --seeds 20 --sweep-seeds 5 > /dev/null

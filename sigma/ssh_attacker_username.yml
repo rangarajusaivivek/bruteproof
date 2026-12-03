@@ -1,0 +1,92 @@
+title: SSH Login Attempt With Attacker-Dictionary Username
+id: 8f5c6e44-4949-53b9-b2cc-9dbd75f3ce75
+name: ssh_attacker_username
+status: experimental
+description: |
+  Tier 3. An external source tried a username that does NOT exist on this host
+  ("invalid user") and that appears in opportunistic SSH guessing dictionaries.
+  Fires on the first attempt. Idea: Dictionary-Based Blocking (Singh et al.,
+  NSDI 2024), which treats the usernames an attacker tries as the fingerprint.
+  Requiring "invalid user" means a real local account on the list can never fire it.
+  List is mirrored from detection/username_blocklist.txt.
+references:
+  - https://www.usenix.org/conference/nsdi24/presentation/singh-sachin
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    EventType: 'Failed password'
+    invalid_user: 'invalid user'
+    user:
+      - 'admin'
+      - 'administrator'
+      - 'admin1'
+      - 'user'
+      - 'user1'
+      - 'test'
+      - 'test1'
+      - 'test2'
+      - 'tester'
+      - 'guest'
+      - 'support'
+      - 'default'
+      - 'ubnt'
+      - 'mikrotik'
+      - 'pi'
+      - 'ftp'
+      - 'ftpuser'
+      - 'git'
+      - 'gitlab'
+      - 'jenkins'
+      - 'hadoop'
+      - 'nagios'
+      - 'zabbix'
+      - 'oracle'
+      - 'postgres'
+      - 'mysql'
+      - 'ubuntu'
+      - 'centos'
+      - 'debian'
+      - 'ec2-user'
+      - 'azureuser'
+      - 'www-data'
+      - 'web'
+      - 'webmaster'
+      - 'operator'
+      - 'sales'
+      - 'service'
+      - 'system'
+      - 'sysadmin'
+      - 'dev'
+      - 'devops'
+      - 'deploy'
+      - 'docker'
+      - 'kafka'
+      - 'elastic'
+      - 'minecraft'
+      - 'steam'
+      - 'teamspeak'
+      - 'vagrant'
+      - 'ansible'
+      - 'odoo'
+      - 'ts3'
+      - 'nproc'
+      - 'super'
+      - 'manager'
+      - 'student'
+  internal:
+    src_ip|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+  condition: selection and not internal
+falsepositives:
+  - 'An external user mistyping their username into a generic name on the list (e.g. "admin"). Rare; the response is a per-source block, which a real user can report.'
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+  - attack.t1110.003

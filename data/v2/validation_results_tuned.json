@@ -7,13 +7,18 @@
     "ssh_brute_force",
     "password_spraying",
     "long_window_brute_force",
-    "success_after_failures"
+    "success_after_failures",
+    "attacker_username",
+    "distributed_account_attack",
+    "distributed_spray",
+    "account_success_after_distributed_failures"
   ],
   "tuning": {
     "spray_allowlist": [
       "10.8.0.1"
     ],
-    "page_internal_sources": false
+    "page_internal_sources": false,
+    "known_sources_users": 0
   },
   "summary": {
     "TP": 5,
@@ -21,12 +26,13 @@
     "FN": 0,
     "TN": 3,
     "attack_events": 150,
-    "attack_events_covered": 114
+    "attack_events_covered": 131
   },
   "campaigns": {
     "benign": {
       "kind": "benign",
       "events": 46,
+      "src_ips": 11,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -36,6 +42,7 @@
     "benign_vpn": {
       "kind": "benign",
       "events": 24,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -45,6 +52,7 @@
     "benign_automation": {
       "kind": "benign",
       "events": 45,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -54,6 +62,7 @@
     "bruteforce": {
       "kind": "attack",
       "events": 87,
+      "src_ips": 1,
       "rules_fired": [
         "long_window_brute_force",
         "ssh_brute_force"
@@ -68,19 +77,22 @@
     "spray": {
       "kind": "attack",
       "events": 30,
+      "src_ips": 1,
       "rules_fired": [
+        "attacker_username",
         "password_spraying"
       ],
-      "first_alert": "2026-12-03T15:35:02+00:00",
-      "latency_s": 302.0,
-      "latency": "5m02s",
-      "events_covered": 20,
-      "events_before_alert": 10,
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "latency_s": 59.0,
+      "latency": "59s",
+      "events_covered": 28,
+      "events_before_alert": 2,
       "outcome": "TP"
     },
     "slow_bruteforce": {
       "kind": "attack",
       "events": 16,
+      "src_ips": 1,
       "rules_fired": [
         "long_window_brute_force"
       ],
@@ -94,20 +106,23 @@
     "spray_compromise": {
       "kind": "attack",
       "events": 12,
+      "src_ips": 1,
       "rules_fired": [
+        "attacker_username",
         "password_spraying",
         "success_after_failures"
       ],
-      "first_alert": "2026-12-03T17:14:27+00:00",
-      "latency_s": 267.0,
-      "latency": "4m27s",
-      "events_covered": 3,
-      "events_before_alert": 9,
+      "first_alert": "2026-12-03T17:10:00+00:00",
+      "latency_s": 0.0,
+      "latency": "0s",
+      "events_covered": 12,
+      "events_before_alert": 0,
       "outcome": "TP"
     },
     "benign_remote": {
       "kind": "benign",
       "events": 4,
+      "src_ips": 1,
       "rules_fired": [
         "success_after_failures"
       ],
@@ -121,6 +136,7 @@
     "slow_compromise": {
       "kind": "attack",
       "events": 5,
+      "src_ips": 1,
       "rules_fired": [
         "success_after_failures"
       ],
@@ -143,6 +159,8 @@
       "hits": 41,
       "severity": "low",
       "campaign": "benign_automation",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
       "detail": ">= 5 failures for svc_report in 5m"
     },
     {
@@ -155,6 +173,8 @@
       "hits": 36,
       "severity": "low",
       "campaign": "benign_automation",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
       "detail": ">= 10 failures for svc_report in 60m"
     },
     {
@@ -167,6 +187,8 @@
       "hits": 83,
       "severity": "high",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 5 failures for root in 5m"
     },
     {
@@ -179,7 +201,22 @@
       "hits": 78,
       "severity": "medium",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 failures for root in 60m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "hits": 12,
+      "severity": "medium",
+      "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ec2-user'"
     },
     {
       "rule": "password_spraying",
@@ -190,6 +227,8 @@
       "hits": 20,
       "severity": "high",
       "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     },
     {
@@ -202,7 +241,22 @@
       "hits": 7,
       "severity": "medium",
       "campaign": "slow_bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 failures for oracle in 60m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "198.51.100.77"
+      ],
+      "first_alert": "2026-12-03T17:10:00+00:00",
+      "hits": 7,
+      "severity": "medium",
+      "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'gitlab'"
     },
     {
       "rule": "password_spraying",
@@ -213,6 +267,8 @@
       "hits": 2,
       "severity": "high",
       "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     },
     {
@@ -225,7 +281,9 @@
       "hits": 1,
       "severity": "critical",
       "campaign": "spray_compromise",
-      "detail": "login as sales after 11 failures from this IP in 60m"
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "login as sales after 11 failures from this source in 60m"
     },
     {
       "rule": "success_after_failures",
@@ -237,7 +295,9 @@
       "hits": 1,
       "severity": "critical",
       "campaign": "benign_remote",
-      "detail": "login as henry after 3 failures from this IP in 60m"
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
+      "detail": "login as henry after 3 failures from this source in 60m"
     },
     {
       "rule": "success_after_failures",
@@ -249,7 +309,9 @@
       "hits": 1,
       "severity": "critical",
       "campaign": "slow_compromise",
-      "detail": "login as deploy after 4 failures from this IP in 60m"
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "login as deploy after 4 failures from this source in 60m"
     }
   ],
   "low_severity_tickets": 2,

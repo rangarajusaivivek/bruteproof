@@ -1,0 +1,65 @@
+# Username Block List (UBL) seed -- usernames that show up in opportunistic SSH
+# guessing dictionaries. Idea from Dictionary-Based Blocking (Singh et al.,
+# "Where The Wild Things Are", NSDI 2024): treat the *usernames* an attacker
+# tries as the fingerprint, and act on the first attempt.
+#
+# Only used when sshd reports the account does NOT exist locally ("invalid
+# user"), so a real local account on this list can never trigger the rule.
+# This is a starter list of widely seen generic names, not the paper's list;
+# extend it from your own failed-login logs (tools/build_blocklist.py).
+admin
+administrator
+admin1
+user
+user1
+test
+test1
+test2
+tester
+guest
+support
+default
+ubnt
+mikrotik
+pi
+ftp
+ftpuser
+git
+gitlab
+jenkins
+hadoop
+nagios
+zabbix
+oracle
+postgres
+mysql
+ubuntu
+centos
+debian
+ec2-user
+azureuser
+www-data
+web
+webmaster
+operator
+sales
+service
+system
+sysadmin
+dev
+devops
+deploy
+docker
+kafka
+elastic
+minecraft
+steam
+teamspeak
+vagrant
+ansible
+odoo
+ts3
+nproc
+super
+manager
+student

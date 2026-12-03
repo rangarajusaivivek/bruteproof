@@ -2,7 +2,7 @@
 <label>SSH Brute-Force Detection Lab</label>
 <description>Rolling-window detections (T1110.001 / T1110.003) on the synthetic auth.log. Times are shown in your Splunk user time zone; the data is UTC.</description>
 <fieldset submitButton="false"><input type="time" token="tp"><label>Time range</label><default><earliest>0</earliest><latest></latest></default></input></fieldset>
-<row><panel><table><title>Detections fired (all four rules)</title><search><query>`ssh_auth` EventType="Failed password"
+<row><panel><table><title>Detections fired (all eight rules)</title><search><query>`ssh_auth` EventType="Failed password"
 | sort 0 _time
 | streamstats time_window=5m count AS failures_5m BY src_ip, user
 | where failures_5m &gt;= 5
@@ -33,9 +33,51 @@
 | eval is_fail=if(EventType="Failed password", 1, 0)
 | streamstats time_window=60m sum(is_fail) AS failures_60m BY src_ip
 | where EventType="Accepted password" AND failures_60m &gt;= 3 AND NOT (cidrmatch("10.0.0.0/8",src_ip) OR cidrmatch("172.16.0.0/12",src_ip) OR cidrmatch("192.168.0.0/16",src_ip))
-| stats min(_time) AS first_alert, count AS hits, max(failures_60m) AS peak BY src_ip, user
-| eval rule="success_after_failures", severity="critical",
-       detail="login as ".user." after ".peak." failures from this source in 60m"
+| lookup known_sources user, src_ip OUTPUT known
+| stats min(_time) AS first_alert, count AS hits, max(failures_60m) AS peak, max(known) AS known BY src_ip, user
+| eval rule="success_after_failures", severity=if(known=1, "low", "critical"),
+       detail="login as ".user." after ".peak." failures from this source in 60m".if(known=1," (known source)","")
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` EventType="Failed password" invalid_user="invalid user" src_scope=external
+| eval username=lower(user)
+| lookup attacker_usernames username OUTPUT username AS dict_hit
+| where isnotnull(dict_hit)
+| stats min(_time) AS first_alert, count AS hits, values(user) AS names BY src_ip
+| eval rule="attacker_username", user="*", severity="medium",
+       detail="tried attacker-dictionary username(s): ".mvjoin(mvindex(names,0,4),", ")
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` EventType="Failed password" src_scope=external
+| sort 0 _time
+| streamstats time_window=30m dc(src_ip) AS sources_30m BY user
+| where sources_30m &gt;= 5
+| stats min(_time) AS first_alert, count AS hits, max(sources_30m) AS peak BY user
+| eval rule="distributed_account_attack", src_ip="*", severity="high",
+       detail=peak." external sources failing on ".user." in 30m"
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` src_scope=external (EventType="Failed password" OR EventType="Accepted password")
+| eval succ_time=if(action="success", _time, null())
+| eventstats values(succ_time) AS succ_times BY src_ip, user
+| where action="failure"
+``` resolved = the same user logged in from the same source within the 5-minute grace -&gt; a typo ```
+| eval resolved=if(coalesce(mvcount(mvmap(succ_times, if(succ_times&gt;=_time AND succ_times&lt;=_time+300, 1, null()))), 0) &gt; 0, 1, 0)
+| where resolved=0
+| sort 0 _time
+| streamstats time_window=30m dc(user) AS users_30m dc(src_ip) AS sources_30m
+| where users_30m &gt;= 10 AND sources_30m &gt;= 5
+| stats min(_time) AS first_alert, count AS hits, max(users_30m) AS peak_users, max(sources_30m) AS peak_sources
+| eval first_alert=first_alert+300, rule="distributed_spray", src_ip="*", user="*", severity="high",
+       detail=peak_users." accounts / ".peak_sources." external sources with unresolved failures in 30m"
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` src_scope=external (EventType="Failed password" OR EventType="Accepted password")
+| sort 0 _time
+| eval fail_src=if(action="failure", src_ip, null())
+| streamstats time_window=60m dc(fail_src) AS fail_sources_60m BY user
+| where action="success" AND fail_sources_60m &gt;= 2
+| lookup known_sources user, src_ip OUTPUT known
+| where isnull(known)
+| stats min(_time) AS first_alert, count AS hits, max(fail_sources_60m) AS peak BY src_ip, user
+| eval rule="account_success_after_distributed_failures", severity="critical",
+       detail="login as ".user." from a new source after failures from ".peak." external sources in 60m"
 | `ssh_alert_fields` ]
 | sort 0 first_alert_epoch</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="count">15</option><format type="color" field="severity"><colorPalette type="map">{"critical":#B42318,"high":#D9480F,"medium":#B7791F,"low":#5F6B7A}</colorPalette></format></table></panel></row>
 <row><panel><chart><title>Failed vs successful logins over time</title><search><query>`ssh_auth`

@@ -1,0 +1,106 @@
+title: SSH Distributed Attack On One Account
+id: 9cac06ea-479f-51cc-81d4-fa90f09da1b6
+name: ssh_distributed_account_attack
+status: experimental
+description: |
+  Tier 3. Five or more distinct EXTERNAL sources fail to log in to the same
+  account within 30 minutes. Catches botnets that keep every source below
+  per-IP thresholds (measured: 40-source botnet, 1-3 attempts per source,
+  invisible to tiers 1-2).
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: value_count
+  rules:
+    - ssh_failed_password_external
+  group-by:
+    - user
+  timespan: 30m
+  condition:
+    field: src_ip
+    gte: 5
+falsepositives:
+  - 'A popular shared account used by many remote people at once. Mitigation: per-account threshold or exclusion.'
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+---
+title: SSH Distributed Password Spray (Sigma approximation)
+id: 2d6b827d-6397-5244-aac4-2543ff71429f
+name: ssh_distributed_spray
+status: experimental
+description: |
+  Tier 3, APPROXIMATION. Ten or more distinct accounts with failed external
+  logins in 30 minutes, host-wide. The validated rule also requires >= 5 distinct
+  sources and ignores failures that the same user resolves with a successful
+  login within 5 minutes (a typo). Sigma correlations can't express that, and
+  without it this rule false-positives on a start-of-day remote workforce in
+  100% of 50 measured runs at threshold 10. Use the rolling SPL in
+  splunk/detections.spl or sshwatch.py for the real rule. Shipped at level low for hunting.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: value_count
+  rules:
+    - ssh_failed_password_external
+  timespan: 30m
+  condition:
+    field: user
+    gte: 10
+falsepositives:
+  - 'Many remote employees mistyping at start of day. That is why the validated rule is resolution-aware.'
+level: low
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+---
+title: SSH External Failures From Multiple Sources Per Account
+id: 395c066e-a00b-5192-bc08-933b732299ff
+name: ssh_ext_fail_sources_per_user
+status: experimental
+description: Intermediate correlation. Failed external logins for one account from >= 2 distinct sources in 60 minutes.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: value_count
+  rules:
+    - ssh_failed_password_external
+  group-by:
+    - user
+  timespan: 60m
+  condition:
+    field: src_ip
+    gte: 2
+  generate: false
+level: low
+---
+title: SSH Login After Distributed Failures On The Account
+id: 74c687bf-1455-5c2f-85f4-6cb2b115165d
+name: ssh_account_success_after_distributed_failures
+status: experimental
+description: |
+  Tier 3. An external login for an account that had failures from 2 or more
+  external sources in the previous 60 minutes. Catches the residential-proxy
+  spray that lands a password: the winning source never failed before, so the
+  per-source success-after-failures rule can't see it. The validated rule also
+  skips sources in the user's login history (known_sources); Sigma can't express
+  that lookup, so add it in the backend (the SPL uses the known_sources lookup).
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: temporal_ordered
+  rules:
+    - ssh_ext_fail_sources_per_user
+    - ssh_accepted_password_external
+  group-by:
+    - user
+  timespan: 60m
+falsepositives:
+  - 'A travelling user who fails on hotel Wi-Fi and a hotspot, then logs in from the hotspot (measured: kept on purpose; triage is one message).'
+level: critical
+tags:
+  - attack.credential-access
+  - attack.initial-access
+  - attack.t1110.003
+  - attack.t1078

@@ -1,154 +1,221 @@
-# SSH Brute-Force Detection: v2
+# Brute-Force & Password-Spray Detection: v3
 
-Sigma rules, rolling-window Splunk SPL, a dashboard, and a validation harness
-that scores every rule against a synthetic auth.log whose ground truth was
-recorded before any rule ran. Mapped to MITRE ATT&CK T1110.001 / T1110.003
-(plus T1078 for the success-after-failure alert).
+Detection-as-code for credential attacks on SSH and Windows RDP: eight rules,
+each one scored against data whose ground truth is recorded before any rule runs.
+It also ships a live detector (`sshwatch.py`), a Splunk app, Sigma rules, and a
+benchmark against fail2ban.
 
-**Author:** Sai Vivek Rangaraju, 3 December 2026.
-**All data is synthetic.** Attacker and external IPs are RFC 5737 documentation
-ranges, internal IPs are RFC 1918, and every username is invented.
+**Author:** Sai Vivek Rangaraju · **All data is synthetic.** Attacker and external IPs are
+RFC 5737 documentation ranges, internal IPs are RFC 1918, and every username is invented.
 
-## What changed since v1
+## The real-world problem
 
-| | v1 report | v2 (this repo) |
-|---|---|---|
-| Rules | 2 (brute-force, spray) | 4: adds a **60-minute low-and-slow rule** and **success-after-failures** |
-| Test data | 179 events, 3 attacks | v1 rebuilt **plus** a 269-event stress set with 5 attacks and the FP sources v1 predicted |
-| SPL | Fixed 5m/10m buckets | **Rolling windows** (`streamstats time_window`), the same semantics the validator scores |
-| Sigma | YAML-parsed | Loaded, reference-resolved and **converted by pySigma 2.2**. This exposed a spec error in the v1 spray rule |
-| Splunk | Written, not run | Installable app (props, index, macros, lookup, saved searches, dashboard), a lab guide, a replay tool, and a checker that diffs Splunk's export against the validation |
-| Tests | None | 10 pytest boundary tests (window edges, bucket straddle, allowlist, external-only, reproducibility) |
+- **Credentials are still the front door.** The 2025 Verizon DBIR puts credential abuse at
+  22% of breaches, the top initial-access vector. Sophos's 2026 Active Adversary Report has
+  brute-force (15.6%) nearly level with vulnerability exploitation (16%) as an initial
+  access method, with no MFA in 59% of cases.
+- **Per-IP counting, the way most hosts defend, is losing.** In a four-year study of
+  ~500 servers (Singh et al., NSDI 2024), fail2ban at default settings blocked only
+  66.1% of SSH brute-force attacks. Blocking on the *usernames* attackers try instead
+  blocked about 99.5%, with about a fifth of fail2ban's false positives.
+- **Attackers distribute on purpose.** Cisco Talos (2024) tracked brute-force against
+  VPN, SSH and web logins coming from Tor exit nodes and anonymizing proxy services. Microsoft traced
+  highly evasive password sprays to a network of compromised routers (CovertNetwork-1658).
+  Midnight Blizzard's spray against Microsoft used deliberately few attempts to stay
+  under detection thresholds.
 
-## Results (measured with `validate_rules.py`)
+A rule that groups by source IP, like v1 of this project and like fail2ban, is blind to all
+of that by construction. v3 is built around closing that gap, and measuring it.
 
-### v1 dataset, rebuilt from the report's spec (seed 42)
+## What it detects
 
-Same shape as the report: 179 events, 145 failures, 46 benign, attacks of
-87 / 30 / 16 events. The generator is rebuilt from the spec, so the event
-timings are not byte-identical to the original run.
+| Tier | Rule | Catches | First added |
+|---|---|---|---|
+| 1 | `ssh_brute_force`: 5 failures, same source+account, 5 m | classic brute-force | v1 |
+| 1 | `password_spraying`: 10 accounts from one source, 10 m | single-source spray | v1 |
+| 2 | `long_window_brute_force`: 10 failures, same source+account, 60 m | low-and-slow | v2 |
+| 2 | `success_after_failures`: external login after 3 failures from that source | the attacker got in | v2 |
+| 3 | `attacker_username`: external attempt on a **non-existent** account from the attacker dictionary | botnets and sprays, **on the first attempt** (DBB-style) | v3 |
+| 3 | `distributed_account_attack`: 5 external sources failing on one account, 30 m | botnets where no IP crosses a threshold | v3 |
+| 3 | `distributed_spray`: 10 accounts + 5 sources with **unresolved** failures, 30 m | residential-proxy spray (every attempt from a new IP) | v3 |
+| 3 | `account_success_after_distributed_failures`: login from a new source after failures from 2+ sources on that account | the proxy spray that lands a password | v3 |
 
-| Campaign | Tier 1 only | Tier 1 + tier 2 |
-|---|---|---|
-| Brute-force (87) | **TP**, 34 s, 83/87 covered | TP, 34 s |
-| Password spray (30) | **TP**, 5m02s, 20/30 covered | TP, 5m02s |
-| Slow brute-force (16) | **FN**, 0/16 | **TP**, 25m04s at the 10th failure, 7/16 covered |
-| Benign (46) | TN | TN |
-| **Score** | 2 TP, 0 FP, 1 FN; 103/133 covered | **3 TP, 0 FP, 0 FN; 110/133 covered** |
+Context the rules use (configuration you own, never fitted to logs): a VPN-egress
+allowlist, "internal sources open tickets, not pages", and each user's known login
+sources (`known_sources.json`, as an IdP or VPN log would supply it).
 
-Tier-1 outcomes match the report exactly (2/0/1, 103/133, 83/87, 20/30,
-benign margins 3-vs-5 and 1-vs-10). The latencies differ (34 s vs 29 s,
-5m02s vs 4m44s) only because of the random inter-event gaps.
+## Results
 
-### v2 stress dataset (269 events): the production false positives v1 predicted, made real
+### v3 dataset: 424 events, 7 attacks, 6 benign scenarios (seed 42)
 
-| Campaign | Shape | Tier 1 | All 4 rules | All 4 + tuning |
+| Campaign | What it is | v1 rules | v2 rules | **v3** |
 |---|---|---|---|---|
-| bruteforce | 87 fails, root | TP 34 s | TP | TP |
-| spray | 30 fails, 24 accounts | TP 5m02s | TP | TP |
-| slow_bruteforce | 16 fails, bursts of 4 | **FN** | TP 25m04s | TP |
-| spray_compromise | 11 fails, 12th guess **logs in** as sales | TP 4m27s | TP, plus a **critical** alert at the login | TP |
-| slow_compromise | 4 fails ~12 min apart, then **logs in** as deploy | **FN** | TP at the login (critical) | TP |
-| benign_vpn | 12 users fail once behind VPN egress 10.8.0.1 | **FP** (spray rule) | FP | **TN** (allowlist) |
-| benign_automation | rotated credential retried every 60 s | **FP** (brute-force) | FP | TN (low-severity ticket, not a page) |
-| benign_remote | henry, home IP, 3 typos then login | TN | **FP** (success-after-failures) | **FP**, kept on purpose |
-| benign | workday noise | TN | TN | TN |
-| **Score** | | 3 TP, 2 FP, 2 FN | 5 TP, 3 FP, 0 FN | **5 TP, 1 FP, 0 FN** |
+| botnet_root | 40 sources × 1–3 attempts, off-hours | missed | missed | **caught, 1m33s** |
+| proxy_spray_compromise | 36 sources, 1 attempt each, lands carol's password | missed | missed | **caught, 16 min before the compromise** |
+| bruteforce | 87 failures on root | 34 s | 34 s | 34 s |
+| spray | 30 attempts, 24 accounts, one source | 5m02s | 5m02s | **59 s** (dictionary rule) |
+| spray_compromise | spray that lands `sales` | 4m27s | 4m27s | **first attempt** |
+| slow_bruteforce | bursts of 4, never 5-in-5 | missed | 25m04s | 25m04s |
+| slow_compromise | 4 failures ~12 min apart, then a login | missed | at login | at login |
+| 6 benign scenarios | VPN egress, broken automation, remote employee, **18-person remote workforce**, traveller, workday noise | 0 FP | 0 FP | **1 FP** (traveller, kept on purpose) |
+| **Score** | | 3 TP · 4 FN | 5 TP · 2 FN | **7 TP · 0 FN · 1 FP** |
 
-The tuning inputs are configuration, not values fitted to the data: a VPN
-egress allowlist that comes from the network inventory, and a policy that
-internal sources open tickets instead of pages.
+### Ablation: each design choice earns its place (`benchmark/ablation.py`)
 
-## Findings
+| Remove… | What breaks |
+|---|---|
+| the 5-minute resolution grace | the remote workforce's start-of-day typos read as a distributed spray (+1 FP) |
+| the known-sources history | the remote employee who mistypes from home pages as a compromise (+1 FP) |
+| all context | +3 FPs: VPN egress, broken automation, remote employee |
+| tier 3 (v2 rule set) | both distributed attacks missed |
 
-1. **Tier 2 closes both misses, and the slow compromise is the one that matters.** The
-   60-minute rule catches the slow brute-force 25 minutes in. The patient attacker who
-   *succeeds* after 4 failures is below every count threshold and gets caught only at
-   the moment of login. That 46-minute "latency" is really "detected at compromise",
-   and it is the honest framing: count rules alone can never see this attack.
-2. **On the compromised spray, tier 1 beat the attacker by 62 seconds.** The spray alert
-   fired at 17:14:27, and the successful guess landed at 17:15:29. With automatic
-   blocking on the spray alert, that login would not have happened.
-3. **Each tier-2 rule trades a miss for a false positive, and the report should say so.**
-   Success-after-failures fires on a remote employee who mistypes three times. The rule
-   keeps that FP on purpose, because closing it would also close the alert for a real
-   compromise. Triage is one message to the user.
-4. **Fixed buckets are not the same detection as rolling windows, and the gap is measurable.**
-   The v1 SPL (`bucket _time span=5m`) and pySigma's auto-converted SPL (`bin _time span=...`)
-   both count inside clock-aligned bins. On the dataset as generated they agree with the
-   rolling engine. But the attacks start on round clock times, which flatters bins. Shifting
-   the log through all 60 minute offsets (`detection/fixed_bin_check.py`), fixed bins
-   **completely miss the slow brute-force in 11/60 alignments and the slow compromise in
-   35/60**, where rolling windows catch both every time. A 5-failure burst straddling a bin
-   boundary is missed outright (unit-tested). The v2 SPL is rolling.
-5. **The v1 spray rule parsed as YAML but was not valid Sigma.** It had `field: user` at the
-   correlation level. pySigma 2.2 rejects that with *"Value count correlation rule without
-   field reference"*, because Sigma v2 puts `field` under `condition`. This is the same
-   lesson as the v1 YAML bug, one layer deeper: parsing is not validating. Fixed.
-6. **v1 dashboard panel 1 would have rendered empty.** It counts `eval(result="Failed")`, but
-   no `result` field is ever extracted. The app now extracts `action` (failure/success) at
-   search time, and the panel uses it.
+**Alert fatigue:** the 39 paging alerts correlate into **8 incidents**: one per attack
+campaign, plus the traveller. Each incident is a single campaign (`detection/incidents.py`).
+
+### What would each defence actually have stopped? (`benchmark/response_sim.py`)
+
+![response comparison](docs/response_comparison.png)
+
+Mean of 200 regenerated v3 datasets:
+
+| Policy | Attack attempts blocked | Compromises (of 3) | Legit logins denied |
+|---|---|---|---|
+| fail2ban default (5 / 10 m, ban 10 m) | 39% | 2 | 8 |
+| fail2ban strict (3 / 60 m, ban 24 h) | 51% | 1 | 15 (it bans the VPN egress: the whole office) |
+| this project | 72% | 1 (the slow guesser, every seed) | **0** |
+| this project + strike-3 (external-only, history-exempt) | **76%** | **0** | **0** |
+
+The residential-proxy compromise is prevented in 200/200 seeds: the distributed-spray
+alert fires ~13 minutes in, well before the third password round lands. Strike-3 was
+added *after* v2 showed fail2ban-strict stopping the slow compromise. Its cost shows
+on v2, which has no history file: it blocks a remote employee for an hour after three typos.
+
+### Robustness (`benchmark/robustness.py`, 200 seeds)
+
+Timings, botnet usernames, typo counts and account picks all change per seed.
+Every campaign has the same outcome in **all 200 seeds**: 7/7 attacks detected, and
+the traveller false positive every time. Median / p90 time to detect: brute-force
+32 s / 36 s · botnet 34 s / 3m13s · spray 30 s / 2m01s · proxy spray 12m57s / 13m27s ·
+slow brute-force 26m30s / 27m38s. This shows robustness to variation *inside* the
+scenarios, not to attack designs the generator doesn't have.
+
+### Threshold trade-offs (50 seeds, raw rules without context)
+
+![distributed spray trade-off](docs/distributed_spray_tradeoff.png)
+
+- **Brute-force count:** at ≤3 it fires on real users' typo bursts. From 4 to 6 it fires on the
+  broken automation job. At ≥8 nothing benign fires, but latency doubles (33 s → 72 s at 10).
+  Context, not a higher threshold, is what lets 5 stay.
+- **Distributed spray:** the grace period removes the workforce FP at *every* threshold, for
+  about 5 extra minutes of latency. Above 12 accounts the spray is never caught, because it only
+  targets 12. A spray threshold has to scale with how many accounts an attacker can see.
+
+### Earlier findings that still hold
+
+- **Rolling windows, not buckets.** Fixed clock-aligned bins (the v1 SPL and pySigma's
+  auto-converted SPL) miss the slow brute-force in 11 of 60 clock alignments and the
+  slow compromise in 35 of 60. Rolling windows miss neither (`detection/fixed_bin_check.py`).
+- **Parsing isn't validating.** The v1 spray rule was valid YAML and invalid Sigma (pySigma
+  rejects it). All Sigma rules are now converted in CI.
+
+## Same rules, second log source: Windows RDP
+
+`--windows` writes the v3 scenarios as Windows 4625/4624 events (LogonType 3/10,
+SubStatus 0xC0000064 for non-existent accounts). The engine produces **the same 42
+alerts** from either file (tested). See `docs/windows.md` for the PowerShell export
+and Splunk macro.
+
+## Use it
+
+```bash
+# score
+python3 generator/generate_auth_log.py --profile v3 --out data/v3 --windows
+python3 validate_rules.py data/v3 --tuned
+python3 benchmark/ablation.py data/v3
+python3 benchmark/response_sim.py data/v3
+python3 benchmark/robustness.py --seeds 200
+
+# run live on a host (monitor-only by default; docs/deploy.md)
+sudo python3 sshwatch.py --follow /var/log/auth.log --config sshwatch.json
+journalctl -fu ssh -o short-iso | python3 sshwatch.py - --config sshwatch.json
+
+# Splunk lab (LAB.md) and Sigma
+python3 splunk/build_app.py && python3 sigma/convert.py
+python3 -m pytest -q tests
+```
+
+Python 3.11+, standard library only for the engine, `sshwatch` and benchmarks.
+pytest, pySigma and matplotlib for tests, conversion and charts.
+CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
+`data/CHECKSUMS.sha256`. It then runs 35 tests, including the v3 regression gate
+(no missed attacks, only the documented FP), converts all Sigma rules, and builds the Splunk app.
 
 ## Honest boundaries
 
-- The validation is still the Python reference engine, not a Splunk run. The Splunk
-  run is `LAB.md`, and `tools/check_splunk_export.py` turns it into a pass/fail
-  comparison instead of an eyeball check.
-- `streamstats time_window` edge behaviour (whether an event exactly 300 s back
-  counts) has not been confirmed in Splunk. The engine counts it as inside. No alert in
-  either dataset depends on that edge, but the lab guide says what to look for.
-- Splunk Free has no alerting. Scheduled alerts and the live replay demo need the
-  60-day Enterprise trial.
-- 0 FP on v1 and 1 FP on v2 are properties of these datasets. They are evidence, not a
-  production false-positive rate.
+- **Synthetic data.** Every scenario was designed by the same person who wrote the rules.
+  The 200-seed runs show stability, not generalisation. The single most valuable next step
+  is real data (see the roadmap).
+- **Not yet run inside Splunk.** `LAB.md` plus `tools/check_splunk_export.py` turn that run into
+  a pass/fail diff. The `distributed_spray` SPL is a scheduled-search approximation of the
+  engine's grace logic. Emulated on all three datasets, it fires 34 s from the engine on v3,
+  with no FP and nothing on v1/v2.
+- **Sigma can't express everything.** The distributed-spray grace and the known-sources lookup
+  aren't Sigma features. Those Sigma rules are labelled as approximations, and the measured
+  cost is stated in the rule.
+- **Attackers here don't adapt** to being blocked. Real ones rotate faster.
+- **Severity of the dictionary rule.** It is "medium" and meant to drive automatic blocking,
+  not a human page. Incident correlation is what keeps the analyst queue at 8.
 
-## Run it
+## Who this helps
 
-```bash
-python3 generator/generate_auth_log.py --profile v1 --seed 42 --out data/v1
-python3 generator/generate_auth_log.py --profile v2 --seed 42 --out data/v2
-python3 validate_rules.py data/v1 --rules tier1     # the original report's numbers
-python3 validate_rules.py data/v1                   # + tier 2
-python3 validate_rules.py data/v2 --tuned           # stress set with tuning
-python3 detection/fixed_bin_check.py data/v1 data/v2
-python3 -m pytest -q tests
-pip install pysigma pysigma-backend-splunk && python3 sigma/convert.py
-python3 splunk/build_app.py                          # rebuilds SPL, saved searches, dashboard, app .tgz
-```
+- **Small orgs, homelabs, cloud VMs with SSH or RDP exposed and no SIEM.** `sshwatch.py` is a
+  drop-in that sees the botnets and proxy sprays fail2ban can't, without banning the office VPN.
+- **Detection engineers.** Validated Sigma + rolling-window SPL, ablations, and a CI gate:
+  a template for proving a rule works, not just shipping it.
+- **SOC analysts.** Incident grouping (39 alerts to 8), triage notes per rule, and a response
+  benchmark that prices every block in legitimate users denied.
 
-Python 3.10+, standard library only, except pytest, PyYAML and pySigma for the
-tests and the conversion.
+## Roadmap (not built yet)
+
+1. **Real data.** Run a Cowrie SSH honeypot on a small cloud VM for a week, plus your own
+   lab's real auth.log, and score the rules on attacks nobody designed. Measure the dictionary
+   rule's hit rate against live botnets.
+2. **Enrichment.** ASN / hosting-provider and Tor-exit context on external sources; the
+   residential-proxy problem makes per-IP reputation weak, but ASN diversity is a signal.
+3. **Identity-provider logs.** Map Entra ID / Okta sign-ins onto the same event model. Most real
+   sprays now hit IdPs, and the distributed rules carry over unchanged.
+4. **Shared username blocklist.** DBB's real strength is a list built across many hosts.
+   `sshwatch` instances could publish the usernames they see, with no IPs shared.
+5. **Credential stuffing (T1110.004)** for web logins: many accounts, one attempt each, high
+   invalid-user ratio.
+6. **More backends.** pySigma has Elastic and Sentinel (KQL) backends, so the same rules can
+   reach other SIEMs, and the good ones are candidates for a SigmaHQ pull request.
 
 ## Layout
 
 ```
-generator/generate_auth_log.py   seeded dataset + ground truth (profiles v1, v2)
-detection/engine.py              reference rule logic (rolling windows), parses raw log text
-detection/fixed_bin_check.py     fixed-bin vs rolling comparison + 60-offset sweep
-validate_rules.py                scores rules vs ground truth -> validation_results*.json
-sigma/                           base rules + 5 correlation rules, convert.py (pySigma)
-splunk/build_app.py              single source of truth for all SPL
-splunk/detections.spl            paste-ready searches + dashboard panels + v1 comparison
-splunk/sigma_converted.spl       pySigma output, kept for comparison
-splunk/TA-ssh-bruteforce-lab/    Splunk app (also packaged as .tgz)
-tools/replay.py                  real-time replay into a monitored file (live alert demo)
-tools/check_splunk_export.py     diff a Splunk CSV export against the validation
-tests/test_engine.py             boundary tests
-data/v1, data/v2                 auth.log, ground_truth.json, validation results
-results/fixed_bin_check.json     sweep output
-LAB.md                           step-by-step Splunk lab for the home laptop
+detection/engine.py            streaming detector (8 rules, episodes, context)
+detection/parsers.py           sshd (RFC 3339 / classic syslog / journald) + Windows 4625/4624
+detection/incidents.py         alert -> incident correlation
+detection/username_blocklist.txt  attacker-dictionary seed list
+detection/fixed_bin_check.py   fixed bins vs rolling windows, 60-offset sweep
+generator/generate_auth_log.py seeded datasets v1/v2/v3, ground truth, known_sources, --windows
+validate_rules.py              score any rule set against ground truth
+benchmark/                     ablation, response simulation vs fail2ban, 200-seed robustness, charts
+sshwatch.py                    live detector + dry-run-by-default blocking hook
+sigma/                         16 rules (Linux + Windows), convert.py -> splunk/sigma_converted.spl
+splunk/                        build_app.py -> detections.spl, app (.tgz), dashboard, lookups
+tools/                         replay.py (live demo), check_splunk_export.py (lab pass/fail)
+docs/                          deploy.md, windows.md, charts
+tests/                         35 tests incl. v3 regression gate
+LAB.md                         Splunk lab, step by step
 ```
 
-## MITRE ATT&CK
+## Sources
 
-| Technique | Rule(s) | Evidence |
-|---|---|---|
-| T1110.001 Password Guessing | ssh_brute_force, long_window_brute_force | bruteforce, slow_bruteforce |
-| T1110.003 Password Spraying | password_spraying | spray, spray_compromise |
-| T1078 Valid Accounts (outcome of T1110) | success_after_failures | spray_compromise, slow_compromise |
-
-## IOCs (synthetic, documentation ranges)
-
-`203.0.113.45` brute-force vs root · `198.51.100.23` spray, 24 accounts ·
-`192.0.2.77` slow brute-force vs oracle · `198.51.100.77` spray, compromised `sales` ·
-`192.0.2.150` slow guessing, compromised `deploy`. `203.0.113.200` is benign (remote employee).
+- [Verizon 2025 DBIR press release](https://www.verizon.com/about/news/2025-data-breach-investigations-report)
+- [Sophos Active Adversary Report 2026](https://www.sophos.com/en-gb/press/press-releases/sophos-active-adversary-report-2026-identity-attacks-dominate-as-threat-groups-proliferate)
+- [Singh et al., "Where The Wild Things Are: Brute-Force SSH Attacks In The Wild And How To Stop Them", NSDI 2024](https://www.usenix.org/system/files/nsdi24-singh-sachin.pdf)
+- [Cisco Talos: large-scale brute-force activity targeting VPNs and SSH (2024)](https://blog.talosintelligence.com/large-scale-brute-force-activity-targeting-vpns-ssh-services-with-commonly-used-login-credentials/)
+- [Microsoft: Chinese threat actors use CovertNetwork-1658 for password spray attacks](https://www.microsoft.com/en-us/security/blog/?p=136262)
+- [Microsoft: Midnight Blizzard guidance for responders](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/)

@@ -1,63 +1,92 @@
 {
-  "dataset": "data/v2",
-  "profile": "v2",
+  "dataset": "data/v3",
+  "profile": "v3",
   "seed": 42,
-  "total_events": 269,
+  "total_events": 424,
   "rules": [
     "ssh_brute_force",
     "password_spraying"
   ],
   "tuning": {
-    "spray_allowlist": [],
-    "page_internal_sources": true
+    "spray_allowlist": [
+      "10.8.0.1"
+    ],
+    "page_internal_sources": false,
+    "known_sources_users": 16
   },
   "summary": {
     "TP": 3,
-    "FP": 2,
-    "FN": 2,
-    "TN": 2,
-    "attack_events": 150,
+    "FP": 0,
+    "FN": 4,
+    "TN": 6,
+    "attack_events": 272,
     "attack_events_covered": 106
   },
   "campaigns": {
+    "botnet_root": {
+      "kind": "attack",
+      "events": 86,
+      "src_ips": 40,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 86,
+      "outcome": "FN"
+    },
     "benign": {
       "kind": "benign",
       "events": 46,
+      "src_ips": 11,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
       "events_before_alert": 46,
       "outcome": "TN"
     },
+    "benign_remote_workforce": {
+      "kind": "benign",
+      "events": 30,
+      "src_ips": 18,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 30,
+      "outcome": "TN"
+    },
     "benign_vpn": {
       "kind": "benign",
       "events": 24,
-      "rules_fired": [
-        "password_spraying"
-      ],
-      "first_alert": "2026-12-03T09:05:03+00:00",
-      "latency_s": 303.0,
-      "latency": "5m03s",
-      "events_covered": 6,
-      "events_before_alert": 18,
-      "outcome": "FP"
+      "src_ips": 1,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 24,
+      "outcome": "TN"
     },
     "benign_automation": {
       "kind": "benign",
       "events": 45,
-      "rules_fired": [
-        "ssh_brute_force"
-      ],
-      "first_alert": "2026-12-03T10:33:55+00:00",
-      "latency_s": 235.0,
-      "latency": "3m55s",
-      "events_covered": 41,
-      "events_before_alert": 4,
-      "outcome": "FP"
+      "src_ips": 1,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 45,
+      "outcome": "TN"
+    },
+    "proxy_spray_compromise": {
+      "kind": "attack",
+      "events": 36,
+      "src_ips": 36,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 36,
+      "outcome": "FN"
     },
     "bruteforce": {
       "kind": "attack",
       "events": 87,
+      "src_ips": 1,
       "rules_fired": [
         "ssh_brute_force"
       ],
@@ -71,6 +100,7 @@
     "spray": {
       "kind": "attack",
       "events": 30,
+      "src_ips": 1,
       "rules_fired": [
         "password_spraying"
       ],
@@ -84,6 +114,7 @@
     "slow_bruteforce": {
       "kind": "attack",
       "events": 16,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -93,6 +124,7 @@
     "spray_compromise": {
       "kind": "attack",
       "events": 12,
+      "src_ips": 1,
       "rules_fired": [
         "password_spraying"
       ],
@@ -106,6 +138,7 @@
     "benign_remote": {
       "kind": "benign",
       "events": 4,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -115,25 +148,25 @@
     "slow_compromise": {
       "kind": "attack",
       "events": 5,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
       "events_before_alert": 5,
       "outcome": "FN"
+    },
+    "benign_traveler": {
+      "kind": "benign",
+      "events": 3,
+      "src_ips": 2,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 3,
+      "outcome": "TN"
     }
   },
   "alerts": [
-    {
-      "rule": "password_spraying",
-      "key": [
-        "10.8.0.1"
-      ],
-      "first_alert": "2026-12-03T09:05:03+00:00",
-      "hits": 3,
-      "severity": "high",
-      "campaign": "benign_vpn",
-      "detail": ">= 10 distinct failed accounts in 10m"
-    },
     {
       "rule": "ssh_brute_force",
       "key": [
@@ -142,8 +175,10 @@
       ],
       "first_alert": "2026-12-03T10:33:55+00:00",
       "hits": 41,
-      "severity": "high",
+      "severity": "low",
       "campaign": "benign_automation",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 1,
       "detail": ">= 5 failures for svc_report in 5m"
     },
     {
@@ -156,6 +191,8 @@
       "hits": 83,
       "severity": "high",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 5 failures for root in 5m"
     },
     {
@@ -167,6 +204,8 @@
       "hits": 20,
       "severity": "high",
       "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     },
     {
@@ -178,10 +217,12 @@
       "hits": 2,
       "severity": "high",
       "campaign": "spray_compromise",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     }
   ],
-  "low_severity_tickets": 0,
+  "low_severity_tickets": 1,
   "benign_margins": {
     "rule1_max_failures_per_account_5m": 6,
     "rule2_max_distinct_accounts_per_ip_10m": 12,

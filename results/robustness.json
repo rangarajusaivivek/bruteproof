@@ -1,0 +1,163 @@
+{
+  "seeds": 200,
+  "campaign_outcomes": {
+    "botnet_root": {
+      "TP": 200
+    },
+    "benign": {
+      "TN": 200
+    },
+    "benign_remote_workforce": {
+      "TN": 200
+    },
+    "benign_vpn": {
+      "TN": 200
+    },
+    "benign_automation": {
+      "TN": 200
+    },
+    "proxy_spray_compromise": {
+      "TP": 200
+    },
+    "bruteforce": {
+      "TP": 200
+    },
+    "spray": {
+      "TP": 200
+    },
+    "slow_bruteforce": {
+      "TP": 200
+    },
+    "spray_compromise": {
+      "TP": 200
+    },
+    "benign_remote": {
+      "TN": 200
+    },
+    "slow_compromise": {
+      "TP": 200
+    },
+    "benign_traveler": {
+      "FP": 200
+    }
+  },
+  "latency_s": {
+    "botnet_root": {
+      "p50": 34.0,
+      "p90": 193.0,
+      "max": 572.0,
+      "n": 200
+    },
+    "proxy_spray_compromise": {
+      "p50": 777.0,
+      "p90": 807.0,
+      "max": 841.0,
+      "n": 200
+    },
+    "bruteforce": {
+      "p50": 32.0,
+      "p90": 36.0,
+      "max": 39.0,
+      "n": 200
+    },
+    "spray": {
+      "p50": 30.0,
+      "p90": 121.0,
+      "max": 295.0,
+      "n": 200
+    },
+    "slow_bruteforce": {
+      "p50": 1590.0,
+      "p90": 1658.0,
+      "max": 1712.0,
+      "n": 200
+    },
+    "spray_compromise": {
+      "p50": 28.0,
+      "p90": 91.0,
+      "max": 217.0,
+      "n": 200
+    },
+    "slow_compromise": {
+      "p50": 2877.0,
+      "p90": 2965.0,
+      "max": 3044.0,
+      "n": 200
+    }
+  },
+  "totals_per_seed_mean": {
+    "TP": 7.0,
+    "FP": 1.0,
+    "FN": 0.0
+  },
+  "response": {
+    "fail2ban_default": {
+      "attack_attempts_blocked_pct": {
+        "mean": 39.17,
+        "min": 37.2,
+        "max": 41.5
+      },
+      "compromises": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+      },
+      "legit_logins_denied": {
+        "mean": 8.27,
+        "min": 8,
+        "max": 9
+      }
+    },
+    "fail2ban_strict": {
+      "attack_attempts_blocked_pct": {
+        "mean": 50.58,
+        "min": 48.0,
+        "max": 53.6
+      },
+      "compromises": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "legit_logins_denied": {
+        "mean": 14.89,
+        "min": 14,
+        "max": 16
+      }
+    },
+    "this_project": {
+      "attack_attempts_blocked_pct": {
+        "mean": 72.42,
+        "min": 68.8,
+        "max": 76.7
+      },
+      "compromises": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "legit_logins_denied": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "this_project+strike3": {
+      "attack_attempts_blocked_pct": {
+        "mean": 76.19,
+        "min": 73.5,
+        "max": 79.8
+      },
+      "compromises": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      },
+      "legit_logins_denied": {
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  }
+}

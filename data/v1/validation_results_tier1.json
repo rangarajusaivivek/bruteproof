@@ -9,7 +9,8 @@
   ],
   "tuning": {
     "spray_allowlist": [],
-    "page_internal_sources": true
+    "page_internal_sources": true,
+    "known_sources_users": 0
   },
   "summary": {
     "TP": 2,
@@ -23,6 +24,7 @@
     "benign": {
       "kind": "benign",
       "events": 46,
+      "src_ips": 11,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -32,6 +34,7 @@
     "bruteforce": {
       "kind": "attack",
       "events": 87,
+      "src_ips": 1,
       "rules_fired": [
         "ssh_brute_force"
       ],
@@ -45,6 +48,7 @@
     "spray": {
       "kind": "attack",
       "events": 30,
+      "src_ips": 1,
       "rules_fired": [
         "password_spraying"
       ],
@@ -58,6 +62,7 @@
     "slow_bruteforce": {
       "kind": "attack",
       "events": 16,
+      "src_ips": 1,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -76,6 +81,8 @@
       "hits": 83,
       "severity": "high",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 5 failures for root in 5m"
     },
     {
@@ -87,6 +94,8 @@
       "hits": 20,
       "severity": "high",
       "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     }
   ],

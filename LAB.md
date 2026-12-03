@@ -7,6 +7,7 @@ validation says it should. Expect about 45 minutes, plus 15 for the live demo.
 ## What you need
 
 - A Linux VM (Kali or Ubuntu in VMware is fine) with **4 GB RAM and 20 GB free disk** for Splunk.
+- **Splunk 8.0 or later**: the distributed-spray search uses `mvmap`.
 - Splunk Enterprise from splunk.com (free account). A new install runs as a
   **60-day Enterprise trial**. Do the live-alert part (step 6) inside the trial:
   **Splunk Free has no alerting**, so scheduled alerts stop working after you
@@ -23,8 +24,9 @@ sudo /opt/splunk/bin/splunk restart
 ```
 
 The app creates the `linux` index, the `sshd:auth` sourcetype (timestamp
-format and field extraction), the `ssh_auth` macro, the VPN allowlist lookup,
-the four saved searches (disabled), and the dashboard.
+format and field extraction), the `ssh_auth` macro, three lookups (VPN egress
+allowlist, attacker-dictionary usernames, known user sources), eight saved
+searches (disabled), and the dashboard.
 
 **Set your Splunk time zone to UTC:** user menu, Preferences, Time zone. The
 logs are UTC. If you skip this, every time in Splunk shows 5 hours earlier than
@@ -38,40 +40,46 @@ Settings, then Add Data, then Upload. Choose `data/v1/auth.log`:
 - Index: **linux**
 - Host: `srv-app01`
 
-Then do the same for `data/v2/auth.log`, but put it in its own index
-(create `linux_v2` under Settings, Indexes) so the two datasets never mix. To
-search v2, edit the `ssh_auth` macro (Settings, Advanced search, Search macros)
-to `index=linux_v2 sourcetype="sshd:auth"`.
+Then do the same for `data/v2/auth.log` and `data/v3/auth.log`, each in its own
+index (create `linux_v2` and `linux_v3` under Settings, Indexes) so the datasets
+never mix. To switch datasets, edit the `ssh_auth` macro (Settings, Advanced
+search, Search macros), e.g. `index=linux_v3 sourcetype="sshd:auth"`.
+**v3 is the one that matters.** It holds the botnet and the residential-proxy spray.
 
 **Sanity check** (All time): `index=linux sourcetype="sshd:auth" | stats count by EventType`
-should return **Failed password 145, Accepted password 34**. For v2: **220 / 49**.
+should return **Failed password 145, Accepted password 34**. For v2: **220 / 49**. For v3: **355 / 69**.
 If the counts are wrong or fields are empty, the timestamp or extraction didn't
 apply, so re-check the sourcetype.
 
 ## 3. Run each detection
 
 Open `splunk/detections.spl`. Paste each search into Search & Reporting with
-the time picker on **All time**. Expected results:
+the time picker on **All time**. Expected results on **v3** (index=linux_v3), in UTC:
 
-| Search | v1 (index=linux) | v2 (index=linux_v2) |
-|---|---|---|
-| `ssh_brute_force` | 203.0.113.45 / root at 14:02:34 | same, plus 10.0.5.20 / svc_report at 10:33:55, severity **low** |
-| `password_spraying` | 198.51.100.23 at 15:35:02 | same, plus 198.51.100.77 at 17:14:27 (10.8.0.1 suppressed by the allowlist) |
-| `long_window_brute_force` | 203.0.113.45 / root at 14:03:11, 192.0.2.77 / oracle at 16:25:04 | same, plus 10.0.5.20 / svc_report at 10:38:50, severity **low** |
-| `success_after_failures` | nothing | 198.51.100.77 / sales 17:15:29, 203.0.113.200 / henry 19:20:22, 192.0.2.150 / deploy 20:46:27 |
+| Search | Expected on v3 |
+|---|---|
+| `ssh_brute_force` | 203.0.113.45 / root 14:02:34 (high); 10.0.5.20 / svc_report 10:33:55 (**low**: internal) |
+| `password_spraying` | 198.51.100.23 15:35:02; 198.51.100.77 17:14:27 (10.8.0.1 suppressed by the allowlist) |
+| `long_window_brute_force` | 203.0.113.45 / root 14:03:11; 192.0.2.77 / oracle 16:25:04; 10.0.5.20 / svc_report 10:38:50 (low) |
+| `success_after_failures` | 198.51.100.77 / sales 17:15:29; 192.0.2.150 / deploy 20:46:27; 203.0.113.200 / henry 19:20:22 (**low**: known source) |
+| `attacker_username` | 23 source IPs: 21 from the 01:00 botnet, 198.51.100.23 at 15:30:59, 198.51.100.77 at 17:10:00 |
+| `distributed_account_attack` | 6 accounts in the botnet window: root 01:07:16, support, admin, oracle, ubnt, test |
+| `distributed_spray` | one alert around 13:13 (the SPL is an approximation of the engine's grace logic; the checker allows its time to differ) |
+| `account_success_after_distributed_failures` | 198.51.100.136 / carol 13:29:24; 192.0.2.61 / emp05 21:31:50 (the traveller: documented false positive) |
 
-Also run the `[comparison]` search at the bottom of the file. It is the report's
-original `bucket _time span=5m` form. On this data it finds the same brute-force.
-The README explains why it is still the weaker query.
+Also run the `[comparison]` search at the bottom of the file. It is the v1
+report's fixed-bucket form, kept to show the difference.
 
 ## 4. Check Splunk against the validation (the step that makes this "verified")
 
 Run the `[all_alerts]` search, then Export as **CSV** (keep all columns). Then:
 
 ```bash
-python3 tools/check_splunk_export.py data/v1 ~/Downloads/all_alerts_v1.csv
-python3 tools/check_splunk_export.py data/v2 ~/Downloads/all_alerts_v2.csv
+python3 tools/check_splunk_export.py data/v3 ~/Downloads/all_alerts_v3.csv
 ```
+
+The checker computes the reference itself by running the engine on the same file
+with the same context the app ships, so there is nothing to regenerate first.
 
 `Splunk matches the validated results.` means the SIEM agrees with the
 reference engine alert by alert, to the second. Save that terminal output.

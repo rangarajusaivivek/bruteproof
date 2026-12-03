@@ -1,0 +1,128 @@
+{
+  "data/v1": {
+    "none": {
+      "attack_attempts_blocked_pct": 0.0,
+      "attack_attempts_reaching_sshd": 133,
+      "compromises": 0,
+      "compromises_possible": 0,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 34
+    },
+    "fail2ban_default": {
+      "attack_attempts_blocked_pct": 72.9,
+      "attack_attempts_reaching_sshd": 36,
+      "compromises": 0,
+      "compromises_possible": 0,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 34
+    },
+    "fail2ban_strict": {
+      "attack_attempts_blocked_pct": 93.2,
+      "attack_attempts_reaching_sshd": 9,
+      "compromises": 0,
+      "compromises_possible": 0,
+      "legit_logins_denied": 4,
+      "legit_logins_total": 34
+    },
+    "this_project": {
+      "attack_attempts_blocked_pct": 86.5,
+      "attack_attempts_reaching_sshd": 18,
+      "compromises": 0,
+      "compromises_possible": 0,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 34
+    },
+    "this_project+strike3": {
+      "attack_attempts_blocked_pct": 93.2,
+      "attack_attempts_reaching_sshd": 9,
+      "compromises": 0,
+      "compromises_possible": 0,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 34
+    }
+  },
+  "data/v2": {
+    "none": {
+      "attack_attempts_blocked_pct": 0.0,
+      "attack_attempts_reaching_sshd": 148,
+      "compromises": 2,
+      "compromises_possible": 2,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 47
+    },
+    "fail2ban_default": {
+      "attack_attempts_blocked_pct": 69.6,
+      "attack_attempts_reaching_sshd": 45,
+      "compromises": 1,
+      "compromises_possible": 2,
+      "legit_logins_denied": 8,
+      "legit_logins_total": 47
+    },
+    "fail2ban_strict": {
+      "attack_attempts_blocked_pct": 89.9,
+      "attack_attempts_reaching_sshd": 15,
+      "compromises": 0,
+      "compromises_possible": 2,
+      "legit_logins_denied": 15,
+      "legit_logins_total": 47
+    },
+    "this_project": {
+      "attack_attempts_blocked_pct": 84.5,
+      "attack_attempts_reaching_sshd": 23,
+      "compromises": 1,
+      "compromises_possible": 2,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 47
+    },
+    "this_project+strike3": {
+      "attack_attempts_blocked_pct": 91.2,
+      "attack_attempts_reaching_sshd": 13,
+      "compromises": 0,
+      "compromises_possible": 2,
+      "legit_logins_denied": 1,
+      "legit_logins_total": 47
+    }
+  },
+  "data/v3": {
+    "none": {
+      "attack_attempts_blocked_pct": 0.0,
+      "attack_attempts_reaching_sshd": 269,
+      "compromises": 3,
+      "compromises_possible": 3,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 66
+    },
+    "fail2ban_default": {
+      "attack_attempts_blocked_pct": 38.3,
+      "attack_attempts_reaching_sshd": 166,
+      "compromises": 2,
+      "compromises_possible": 3,
+      "legit_logins_denied": 8,
+      "legit_logins_total": 66
+    },
+    "fail2ban_strict": {
+      "attack_attempts_blocked_pct": 49.4,
+      "attack_attempts_reaching_sshd": 136,
+      "compromises": 1,
+      "compromises_possible": 3,
+      "legit_logins_denied": 15,
+      "legit_logins_total": 66
+    },
+    "this_project": {
+      "attack_attempts_blocked_pct": 72.5,
+      "attack_attempts_reaching_sshd": 74,
+      "compromises": 1,
+      "compromises_possible": 3,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 66
+    },
+    "this_project+strike3": {
+      "attack_attempts_blocked_pct": 75.5,
+      "attack_attempts_reaching_sshd": 66,
+      "compromises": 0,
+      "compromises_possible": 3,
+      "legit_logins_denied": 0,
+      "legit_logins_total": 66
+    }
+  }
+}

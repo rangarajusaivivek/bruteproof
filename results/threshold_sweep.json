@@ -1,0 +1,182 @@
+{
+  "ssh_brute_force.bf_count": [
+    {
+      "threshold": 2,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 7.0,
+      "fp_campaigns": {
+        "benign": 1.0,
+        "benign_automation": 1.0,
+        "benign_remote": 1.0,
+        "benign_remote_workforce": 1.0
+      }
+    },
+    {
+      "threshold": 3,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 16.0,
+      "fp_campaigns": {
+        "benign": 1.0,
+        "benign_automation": 1.0,
+        "benign_remote": 1.0
+      }
+    },
+    {
+      "threshold": 4,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 24.0,
+      "fp_campaigns": {
+        "benign_automation": 1.0
+      }
+    },
+    {
+      "threshold": 5,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 33.0,
+      "fp_campaigns": {
+        "benign_automation": 1.0
+      }
+    },
+    {
+      "threshold": 6,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 41.0,
+      "fp_campaigns": {
+        "benign_automation": 1.0
+      }
+    },
+    {
+      "threshold": 8,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 57.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 10,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 72.0,
+      "fp_campaigns": {}
+    }
+  ],
+  "distributed_spray.dist_spray_users": [
+    {
+      "threshold": 4,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 528.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 6,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 574.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 8,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 677.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 10,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 774.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 12,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": 877.0,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 15,
+      "detect_rate": 0.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": null,
+      "fp_campaigns": {}
+    },
+    {
+      "threshold": 20,
+      "detect_rate": 0.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": null,
+      "fp_campaigns": {}
+    }
+  ],
+  "distributed_spray.no_grace.dist_spray_users": [
+    {
+      "threshold": 4,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 201.0,
+      "fp_campaigns": {
+        "benign_remote_workforce": 1.0
+      }
+    },
+    {
+      "threshold": 6,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 251.0,
+      "fp_campaigns": {
+        "benign_remote_workforce": 1.0
+      }
+    },
+    {
+      "threshold": 8,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 353.0,
+      "fp_campaigns": {
+        "benign_remote_workforce": 1.0
+      }
+    },
+    {
+      "threshold": 10,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 1.0,
+      "latency_p50_s": 451.0,
+      "fp_campaigns": {
+        "benign_remote_workforce": 1.0
+      }
+    },
+    {
+      "threshold": 12,
+      "detect_rate": 1.0,
+      "seeds_with_benign_fp": 0.82,
+      "latency_p50_s": 553.0,
+      "fp_campaigns": {
+        "benign_remote_workforce": 0.82
+      }
+    },
+    {
+      "threshold": 15,
+      "detect_rate": 0.0,
+      "seeds_with_benign_fp": 0.38,
+      "latency_p50_s": null,
+      "fp_campaigns": {
+        "benign_remote_workforce": 0.38
+      }
+    },
+    {
+      "threshold": 20,
+      "detect_rate": 0.0,
+      "seeds_with_benign_fp": 0.0,
+      "latency_p50_s": null,
+      "fp_campaigns": {}
+    }
+  ]
+}

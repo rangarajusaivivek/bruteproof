@@ -1,0 +1,424 @@
+2026-12-03T01:01:36.000000+00:00 srv-app01 sshd[4526]: Failed password for root from 203.0.113.121 port 42142 ssh2
+2026-12-03T01:01:41.000000+00:00 srv-app01 sshd[47627]: Failed password for oracle from 203.0.113.117 port 57759 ssh2
+2026-12-03T01:02:43.000000+00:00 srv-app01 sshd[11432]: Failed password for root from 203.0.113.115 port 47924 ssh2
+2026-12-03T01:02:47.000000+00:00 srv-app01 sshd[26240]: Failed password for root from 203.0.113.121 port 54776 ssh2
+2026-12-03T01:03:09.000000+00:00 srv-app01 sshd[47772]: Failed password for invalid user ubnt from 203.0.113.136 port 58751 ssh2
+2026-12-03T01:03:34.000000+00:00 srv-app01 sshd[8310]: Failed password for support from 203.0.113.115 port 47618 ssh2
+2026-12-03T01:03:42.000000+00:00 srv-app01 sshd[41243]: Failed password for root from 203.0.113.121 port 49095 ssh2
+2026-12-03T01:05:00.000000+00:00 srv-app01 sshd[41910]: Failed password for root from 203.0.113.104 port 33395 ssh2
+2026-12-03T01:06:18.000000+00:00 srv-app01 sshd[35690]: Failed password for invalid user admin from 203.0.113.110 port 46936 ssh2
+2026-12-03T01:06:24.000000+00:00 srv-app01 sshd[39789]: Failed password for root from 203.0.113.104 port 44969 ssh2
+2026-12-03T01:07:00.000000+00:00 srv-app01 sshd[42927]: Failed password for root from 203.0.113.104 port 60695 ssh2
+2026-12-03T01:07:13.000000+00:00 srv-app01 sshd[64069]: Failed password for root from 203.0.113.110 port 50691 ssh2
+2026-12-03T01:07:16.000000+00:00 srv-app01 sshd[60098]: Failed password for root from 203.0.113.139 port 57518 ssh2
+2026-12-03T01:07:33.000000+00:00 srv-app01 sshd[64306]: Failed password for root from 203.0.113.110 port 46991 ssh2
+2026-12-03T01:07:52.000000+00:00 srv-app01 sshd[27816]: Failed password for root from 203.0.113.123 port 38541 ssh2
+2026-12-03T01:07:53.000000+00:00 srv-app01 sshd[5782]: Failed password for invalid user user from 203.0.113.125 port 60649 ssh2
+2026-12-03T01:07:58.000000+00:00 srv-app01 sshd[9032]: Failed password for oracle from 203.0.113.139 port 59644 ssh2
+2026-12-03T01:08:37.000000+00:00 srv-app01 sshd[10162]: Failed password for root from 203.0.113.125 port 45084 ssh2
+2026-12-03T01:08:42.000000+00:00 srv-app01 sshd[12057]: Failed password for root from 203.0.113.114 port 35905 ssh2
+2026-12-03T01:08:45.000000+00:00 srv-app01 sshd[12526]: Failed password for root from 203.0.113.123 port 49559 ssh2
+2026-12-03T01:09:10.000000+00:00 srv-app01 sshd[56690]: Failed password for root from 203.0.113.107 port 49020 ssh2
+2026-12-03T01:09:43.000000+00:00 srv-app01 sshd[10434]: Failed password for oracle from 203.0.113.107 port 58074 ssh2
+2026-12-03T01:10:10.000000+00:00 srv-app01 sshd[27352]: Failed password for root from 203.0.113.113 port 52337 ssh2
+2026-12-03T01:10:36.000000+00:00 srv-app01 sshd[35205]: Failed password for root from 203.0.113.108 port 41678 ssh2
+2026-12-03T01:11:17.000000+00:00 srv-app01 sshd[39693]: Failed password for invalid user user from 203.0.113.113 port 38726 ssh2
+2026-12-03T01:11:22.000000+00:00 srv-app01 sshd[26702]: Failed password for oracle from 203.0.113.108 port 34849 ssh2
+2026-12-03T01:12:47.000000+00:00 srv-app01 sshd[5206]: Failed password for root from 203.0.113.113 port 51749 ssh2
+2026-12-03T01:13:27.000000+00:00 srv-app01 sshd[6011]: Failed password for invalid user admin from 203.0.113.127 port 38883 ssh2
+2026-12-03T01:13:37.000000+00:00 srv-app01 sshd[63728]: Failed password for root from 203.0.113.120 port 34780 ssh2
+2026-12-03T01:13:53.000000+00:00 srv-app01 sshd[56991]: Failed password for support from 203.0.113.109 port 38198 ssh2
+2026-12-03T01:13:55.000000+00:00 srv-app01 sshd[21409]: Failed password for support from 203.0.113.127 port 41788 ssh2
+2026-12-03T01:14:20.000000+00:00 srv-app01 sshd[60245]: Failed password for invalid user user from 203.0.113.132 port 35292 ssh2
+2026-12-03T01:14:36.000000+00:00 srv-app01 sshd[36226]: Failed password for root from 203.0.113.120 port 53199 ssh2
+2026-12-03T01:14:46.000000+00:00 srv-app01 sshd[8752]: Failed password for invalid user test from 203.0.113.109 port 60807 ssh2
+2026-12-03T01:15:20.000000+00:00 srv-app01 sshd[55318]: Failed password for root from 203.0.113.135 port 51916 ssh2
+2026-12-03T01:15:21.000000+00:00 srv-app01 sshd[44859]: Failed password for invalid user ubnt from 203.0.113.132 port 54059 ssh2
+2026-12-03T01:16:08.000000+00:00 srv-app01 sshd[46515]: Failed password for root from 203.0.113.109 port 34768 ssh2
+2026-12-03T01:16:17.000000+00:00 srv-app01 sshd[8166]: Failed password for invalid user admin from 203.0.113.102 port 60450 ssh2
+2026-12-03T01:16:40.000000+00:00 srv-app01 sshd[42812]: Failed password for root from 203.0.113.105 port 47756 ssh2
+2026-12-03T01:16:53.000000+00:00 srv-app01 sshd[53569]: Failed password for support from 203.0.113.102 port 53973 ssh2
+2026-12-03T01:17:20.000000+00:00 srv-app01 sshd[60911]: Failed password for invalid user ubnt from 203.0.113.105 port 56472 ssh2
+2026-12-03T01:19:22.000000+00:00 srv-app01 sshd[23710]: Failed password for support from 203.0.113.134 port 43587 ssh2
+2026-12-03T01:20:11.000000+00:00 srv-app01 sshd[36661]: Failed password for root from 203.0.113.130 port 54529 ssh2
+2026-12-03T01:20:24.000000+00:00 srv-app01 sshd[47950]: Failed password for root from 203.0.113.134 port 47146 ssh2
+2026-12-03T01:20:39.000000+00:00 srv-app01 sshd[12932]: Failed password for support from 203.0.113.106 port 36907 ssh2
+2026-12-03T01:20:55.000000+00:00 srv-app01 sshd[57598]: Failed password for invalid user admin from 203.0.113.130 port 35394 ssh2
+2026-12-03T01:21:14.000000+00:00 srv-app01 sshd[53174]: Failed password for support from 203.0.113.134 port 43238 ssh2
+2026-12-03T01:22:03.000000+00:00 srv-app01 sshd[5283]: Failed password for support from 203.0.113.130 port 52147 ssh2
+2026-12-03T01:22:06.000000+00:00 srv-app01 sshd[19571]: Failed password for root from 203.0.113.106 port 44828 ssh2
+2026-12-03T01:23:36.000000+00:00 srv-app01 sshd[49729]: Failed password for root from 203.0.113.106 port 38863 ssh2
+2026-12-03T01:23:58.000000+00:00 srv-app01 sshd[46032]: Failed password for invalid user test from 203.0.113.122 port 52575 ssh2
+2026-12-03T01:24:08.000000+00:00 srv-app01 sshd[6610]: Failed password for invalid user admin from 203.0.113.116 port 50854 ssh2
+2026-12-03T01:24:47.000000+00:00 srv-app01 sshd[45427]: Failed password for root from 203.0.113.116 port 36480 ssh2
+2026-12-03T01:25:09.000000+00:00 srv-app01 sshd[21464]: Failed password for support from 203.0.113.122 port 48985 ssh2
+2026-12-03T01:25:27.000000+00:00 srv-app01 sshd[60940]: Failed password for root from 203.0.113.116 port 58298 ssh2
+2026-12-03T01:26:06.000000+00:00 srv-app01 sshd[49747]: Failed password for invalid user ubnt from 203.0.113.119 port 44615 ssh2
+2026-12-03T01:26:37.000000+00:00 srv-app01 sshd[48869]: Failed password for root from 203.0.113.122 port 46989 ssh2
+2026-12-03T01:28:06.000000+00:00 srv-app01 sshd[4709]: Failed password for oracle from 203.0.113.118 port 48269 ssh2
+2026-12-03T01:28:57.000000+00:00 srv-app01 sshd[29192]: Failed password for root from 203.0.113.118 port 52489 ssh2
+2026-12-03T01:29:37.000000+00:00 srv-app01 sshd[52702]: Failed password for oracle from 203.0.113.118 port 35508 ssh2
+2026-12-03T01:29:46.000000+00:00 srv-app01 sshd[25469]: Failed password for invalid user test from 203.0.113.126 port 36934 ssh2
+2026-12-03T01:30:11.000000+00:00 srv-app01 sshd[44268]: Failed password for root from 203.0.113.133 port 35593 ssh2
+2026-12-03T01:31:05.000000+00:00 srv-app01 sshd[59246]: Failed password for support from 203.0.113.137 port 54552 ssh2
+2026-12-03T01:31:12.000000+00:00 srv-app01 sshd[49914]: Failed password for root from 203.0.113.103 port 37817 ssh2
+2026-12-03T01:31:33.000000+00:00 srv-app01 sshd[39623]: Failed password for invalid user ubnt from 203.0.113.103 port 59227 ssh2
+2026-12-03T01:31:36.000000+00:00 srv-app01 sshd[22153]: Failed password for invalid user ubnt from 203.0.113.133 port 36337 ssh2
+2026-12-03T01:31:42.000000+00:00 srv-app01 sshd[47224]: Failed password for invalid user test from 203.0.113.140 port 50305 ssh2
+2026-12-03T01:31:49.000000+00:00 srv-app01 sshd[29836]: Failed password for oracle from 203.0.113.137 port 47286 ssh2
+2026-12-03T01:32:17.000000+00:00 srv-app01 sshd[40478]: Failed password for support from 203.0.113.133 port 34012 ssh2
+2026-12-03T01:33:44.000000+00:00 srv-app01 sshd[11605]: Failed password for root from 203.0.113.138 port 32850 ssh2
+2026-12-03T01:34:22.000000+00:00 srv-app01 sshd[8930]: Failed password for support from 203.0.113.138 port 58702 ssh2
+2026-12-03T01:34:37.000000+00:00 srv-app01 sshd[56269]: Failed password for support from 203.0.113.129 port 36841 ssh2
+2026-12-03T01:35:49.000000+00:00 srv-app01 sshd[10259]: Failed password for root from 203.0.113.129 port 56839 ssh2
+2026-12-03T01:38:17.000000+00:00 srv-app01 sshd[3117]: Failed password for root from 203.0.113.112 port 58094 ssh2
+2026-12-03T01:40:43.000000+00:00 srv-app01 sshd[61232]: Failed password for root from 203.0.113.124 port 59693 ssh2
+2026-12-03T01:41:43.000000+00:00 srv-app01 sshd[60001]: Failed password for invalid user admin from 203.0.113.124 port 58347 ssh2
+2026-12-03T01:42:01.000000+00:00 srv-app01 sshd[24127]: Failed password for root from 203.0.113.131 port 36652 ssh2
+2026-12-03T01:42:32.000000+00:00 srv-app01 sshd[49007]: Failed password for support from 203.0.113.128 port 50211 ssh2
+2026-12-03T01:43:07.000000+00:00 srv-app01 sshd[34644]: Failed password for oracle from 203.0.113.128 port 41254 ssh2
+2026-12-03T01:43:12.000000+00:00 srv-app01 sshd[63429]: Failed password for invalid user test from 203.0.113.131 port 57482 ssh2
+2026-12-03T01:43:29.000000+00:00 srv-app01 sshd[48073]: Failed password for root from 203.0.113.111 port 47717 ssh2
+2026-12-03T01:43:32.000000+00:00 srv-app01 sshd[57291]: Failed password for root from 203.0.113.131 port 43909 ssh2
+2026-12-03T01:44:45.000000+00:00 srv-app01 sshd[58178]: Failed password for invalid user test from 203.0.113.111 port 45403 ssh2
+2026-12-03T01:44:52.000000+00:00 srv-app01 sshd[7711]: Failed password for invalid user user from 203.0.113.101 port 56110 ssh2
+2026-12-03T01:46:18.000000+00:00 srv-app01 sshd[4189]: Failed password for root from 203.0.113.101 port 35813 ssh2
+2026-12-03T01:47:11.000000+00:00 srv-app01 sshd[49037]: Failed password for root from 203.0.113.101 port 39521 ssh2
+2026-12-03T03:15:00.000000+00:00 srv-app01 sshd[57539]: Failed password for backup from 10.0.5.10 port 54798 ssh2
+2026-12-03T03:15:30.000000+00:00 srv-app01 sshd[28519]: Failed password for backup from 10.0.5.10 port 39124 ssh2
+2026-12-03T03:16:00.000000+00:00 srv-app01 sshd[46895]: Accepted password for backup from 10.0.5.10 port 51630 ssh2
+2026-12-03T06:00:02.000000+00:00 srv-app01 sshd[28441]: Accepted password for monitor from 10.0.5.12 port 41298 ssh2
+2026-12-03T08:07:05.000000+00:00 srv-app01 sshd[40944]: Accepted password for dave from 10.0.1.14 port 51980 ssh2
+2026-12-03T08:28:59.000000+00:00 srv-app01 sshd[28784]: Accepted password for bob from 10.0.1.12 port 58997 ssh2
+2026-12-03T08:51:22.000000+00:00 srv-app01 sshd[23453]: Accepted password for emp12 from 192.0.2.21 port 45806 ssh2
+2026-12-03T08:52:51.000000+00:00 srv-app01 sshd[24740]: Failed password for emp03 from 192.0.2.12 port 34466 ssh2
+2026-12-03T08:53:04.000000+00:00 srv-app01 sshd[14176]: Failed password for emp03 from 192.0.2.12 port 50383 ssh2
+2026-12-03T08:53:38.000000+00:00 srv-app01 sshd[13654]: Accepted password for emp03 from 192.0.2.12 port 58433 ssh2
+2026-12-03T08:53:54.000000+00:00 srv-app01 sshd[56222]: Failed password for emp18 from 192.0.2.27 port 38920 ssh2
+2026-12-03T08:54:18.000000+00:00 srv-app01 sshd[48282]: Accepted password for emp18 from 192.0.2.27 port 56939 ssh2
+2026-12-03T08:55:12.000000+00:00 srv-app01 sshd[5348]: Failed password for emp14 from 192.0.2.23 port 54711 ssh2
+2026-12-03T08:55:25.000000+00:00 srv-app01 sshd[17297]: Accepted password for emp14 from 192.0.2.23 port 42595 ssh2
+2026-12-03T08:56:12.000000+00:00 srv-app01 sshd[16544]: Accepted password for emp04 from 192.0.2.13 port 44086 ssh2
+2026-12-03T08:58:26.000000+00:00 srv-app01 sshd[14306]: Failed password for emp13 from 192.0.2.22 port 58215 ssh2
+2026-12-03T08:58:32.000000+00:00 srv-app01 sshd[16190]: Accepted password for emp13 from 192.0.2.22 port 45343 ssh2
+2026-12-03T08:58:36.000000+00:00 srv-app01 sshd[55918]: Accepted password for emp08 from 192.0.2.17 port 45519 ssh2
+2026-12-03T08:58:44.000000+00:00 srv-app01 sshd[16736]: Failed password for emp17 from 192.0.2.26 port 34756 ssh2
+2026-12-03T08:58:52.000000+00:00 srv-app01 sshd[32036]: Failed password for emp05 from 192.0.2.14 port 49198 ssh2
+2026-12-03T08:58:59.000000+00:00 srv-app01 sshd[6012]: Accepted password for emp17 from 192.0.2.26 port 35913 ssh2
+2026-12-03T08:59:17.000000+00:00 srv-app01 sshd[3782]: Failed password for emp05 from 192.0.2.14 port 33546 ssh2
+2026-12-03T08:59:35.000000+00:00 srv-app01 sshd[37770]: Accepted password for emp05 from 192.0.2.14 port 60978 ssh2
+2026-12-03T09:00:00.000000+00:00 srv-app01 sshd[42189]: Failed password for emp01 from 10.8.0.1 port 60518 ssh2
+2026-12-03T09:00:18.000000+00:00 srv-app01 sshd[35478]: Accepted password for emp01 from 10.8.0.1 port 49271 ssh2
+2026-12-03T09:00:41.000000+00:00 srv-app01 sshd[58425]: Failed password for emp02 from 10.8.0.1 port 49331 ssh2
+2026-12-03T09:01:06.000000+00:00 srv-app01 sshd[64332]: Accepted password for emp02 from 10.8.0.1 port 36422 ssh2
+2026-12-03T09:01:07.000000+00:00 srv-app01 sshd[39941]: Failed password for emp03 from 10.8.0.1 port 44091 ssh2
+2026-12-03T09:01:31.000000+00:00 srv-app01 sshd[19268]: Failed password for emp04 from 10.8.0.1 port 39964 ssh2
+2026-12-03T09:01:34.000000+00:00 srv-app01 sshd[10515]: Accepted password for emp03 from 10.8.0.1 port 47476 ssh2
+2026-12-03T09:01:56.000000+00:00 srv-app01 sshd[52083]: Failed password for emp11 from 192.0.2.20 port 45583 ssh2
+2026-12-03T09:02:04.000000+00:00 srv-app01 sshd[12132]: Accepted password for emp04 from 10.8.0.1 port 40933 ssh2
+2026-12-03T09:02:05.000000+00:00 srv-app01 sshd[2400]: Accepted password for emp11 from 192.0.2.20 port 36320 ssh2
+2026-12-03T09:02:09.000000+00:00 srv-app01 sshd[47826]: Failed password for emp05 from 10.8.0.1 port 39961 ssh2
+2026-12-03T09:02:37.000000+00:00 srv-app01 sshd[10160]: Accepted password for emp05 from 10.8.0.1 port 51322 ssh2
+2026-12-03T09:02:44.000000+00:00 srv-app01 sshd[42792]: Failed password for emp06 from 10.8.0.1 port 46382 ssh2
+2026-12-03T09:02:56.000000+00:00 srv-app01 sshd[15173]: Failed password for emp07 from 192.0.2.16 port 45112 ssh2
+2026-12-03T09:03:01.000000+00:00 srv-app01 sshd[29859]: Accepted password for emp06 from 10.8.0.1 port 36225 ssh2
+2026-12-03T09:03:26.000000+00:00 srv-app01 sshd[2965]: Accepted password for emp02 from 192.0.2.11 port 38890 ssh2
+2026-12-03T09:03:27.000000+00:00 srv-app01 sshd[26650]: Accepted password for emp07 from 192.0.2.16 port 36582 ssh2
+2026-12-03T09:03:29.000000+00:00 srv-app01 sshd[23520]: Failed password for emp07 from 10.8.0.1 port 43011 ssh2
+2026-12-03T09:03:54.000000+00:00 srv-app01 sshd[19113]: Accepted password for emp07 from 10.8.0.1 port 50404 ssh2
+2026-12-03T09:04:14.000000+00:00 srv-app01 sshd[10772]: Failed password for emp08 from 10.8.0.1 port 50493 ssh2
+2026-12-03T09:04:37.000000+00:00 srv-app01 sshd[39725]: Accepted password for emp08 from 10.8.0.1 port 37729 ssh2
+2026-12-03T09:04:40.000000+00:00 srv-app01 sshd[47388]: Failed password for emp09 from 10.8.0.1 port 40715 ssh2
+2026-12-03T09:04:53.000000+00:00 srv-app01 sshd[15087]: Accepted password for emp09 from 10.8.0.1 port 40517 ssh2
+2026-12-03T09:05:03.000000+00:00 srv-app01 sshd[4873]: Failed password for emp10 from 10.8.0.1 port 35741 ssh2
+2026-12-03T09:05:31.000000+00:00 srv-app01 sshd[19578]: Failed password for emp06 from 192.0.2.15 port 48459 ssh2
+2026-12-03T09:05:34.000000+00:00 srv-app01 sshd[47832]: Accepted password for emp10 from 10.8.0.1 port 41722 ssh2
+2026-12-03T09:05:36.000000+00:00 srv-app01 sshd[56867]: Failed password for emp11 from 10.8.0.1 port 53985 ssh2
+2026-12-03T09:05:57.000000+00:00 srv-app01 sshd[54057]: Accepted password for emp11 from 10.8.0.1 port 35178 ssh2
+2026-12-03T09:05:57.000000+00:00 srv-app01 sshd[33571]: Accepted password for emp06 from 192.0.2.15 port 55814 ssh2
+2026-12-03T09:06:03.000000+00:00 srv-app01 sshd[24259]: Accepted password for emp09 from 192.0.2.18 port 37428 ssh2
+2026-12-03T09:06:09.000000+00:00 srv-app01 sshd[22971]: Failed password for emp12 from 10.8.0.1 port 40084 ssh2
+2026-12-03T09:06:09.000000+00:00 srv-app01 sshd[2654]: Accepted password for emp15 from 192.0.2.24 port 56675 ssh2
+2026-12-03T09:06:32.000000+00:00 srv-app01 sshd[15598]: Accepted password for emp12 from 10.8.0.1 port 48334 ssh2
+2026-12-03T09:08:13.000000+00:00 srv-app01 sshd[43967]: Accepted password for emp01 from 192.0.2.10 port 37693 ssh2
+2026-12-03T09:08:24.000000+00:00 srv-app01 sshd[20747]: Accepted password for emp10 from 192.0.2.19 port 51429 ssh2
+2026-12-03T09:09:15.000000+00:00 srv-app01 sshd[45807]: Failed password for emp16 from 192.0.2.25 port 47326 ssh2
+2026-12-03T09:09:49.000000+00:00 srv-app01 sshd[21597]: Accepted password for emp16 from 192.0.2.25 port 56448 ssh2
+2026-12-03T09:34:57.000000+00:00 srv-app01 sshd[33518]: Failed password for alice from 10.0.1.11 port 47318 ssh2
+2026-12-03T09:35:01.000000+00:00 srv-app01 sshd[22186]: Failed password for alice from 10.0.1.11 port 57416 ssh2
+2026-12-03T09:35:05.000000+00:00 srv-app01 sshd[50932]: Failed password for alice from 10.0.1.11 port 50741 ssh2
+2026-12-03T09:35:10.000000+00:00 srv-app01 sshd[33905]: Accepted password for alice from 10.0.1.11 port 60469 ssh2
+2026-12-03T09:41:18.000000+00:00 srv-app01 sshd[37994]: Accepted password for frank from 10.0.1.16 port 52758 ssh2
+2026-12-03T09:45:38.000000+00:00 srv-app01 sshd[30034]: Failed password for grace from 10.0.1.17 port 56485 ssh2
+2026-12-03T09:45:42.000000+00:00 srv-app01 sshd[30418]: Accepted password for grace from 10.0.1.17 port 49743 ssh2
+2026-12-03T09:51:38.000000+00:00 srv-app01 sshd[55427]: Accepted password for frank from 10.0.1.16 port 51612 ssh2
+2026-12-03T09:51:57.000000+00:00 srv-app01 sshd[6619]: Accepted password for alice from 10.0.1.11 port 39770 ssh2
+2026-12-03T10:16:20.000000+00:00 srv-app01 sshd[42233]: Accepted password for henry from 10.0.1.18 port 55689 ssh2
+2026-12-03T10:30:00.000000+00:00 srv-app01 sshd[43892]: Failed password for svc_report from 10.0.5.20 port 56566 ssh2
+2026-12-03T10:30:58.000000+00:00 srv-app01 sshd[55711]: Failed password for svc_report from 10.0.5.20 port 37816 ssh2
+2026-12-03T10:31:56.000000+00:00 srv-app01 sshd[41739]: Failed password for svc_report from 10.0.5.20 port 57199 ssh2
+2026-12-03T10:32:54.000000+00:00 srv-app01 sshd[3626]: Failed password for svc_report from 10.0.5.20 port 53947 ssh2
+2026-12-03T10:33:55.000000+00:00 srv-app01 sshd[9088]: Failed password for svc_report from 10.0.5.20 port 58947 ssh2
+2026-12-03T10:34:55.000000+00:00 srv-app01 sshd[59789]: Failed password for svc_report from 10.0.5.20 port 53668 ssh2
+2026-12-03T10:35:53.000000+00:00 srv-app01 sshd[47851]: Failed password for svc_report from 10.0.5.20 port 35658 ssh2
+2026-12-03T10:36:52.000000+00:00 srv-app01 sshd[61270]: Failed password for svc_report from 10.0.5.20 port 57999 ssh2
+2026-12-03T10:37:51.000000+00:00 srv-app01 sshd[60556]: Failed password for svc_report from 10.0.5.20 port 54151 ssh2
+2026-12-03T10:38:50.000000+00:00 srv-app01 sshd[17162]: Failed password for svc_report from 10.0.5.20 port 38927 ssh2
+2026-12-03T10:39:52.000000+00:00 srv-app01 sshd[14939]: Failed password for svc_report from 10.0.5.20 port 52779 ssh2
+2026-12-03T10:40:53.000000+00:00 srv-app01 sshd[54014]: Failed password for svc_report from 10.0.5.20 port 56689 ssh2
+2026-12-03T10:41:52.000000+00:00 srv-app01 sshd[55086]: Failed password for svc_report from 10.0.5.20 port 49695 ssh2
+2026-12-03T10:42:53.000000+00:00 srv-app01 sshd[5952]: Failed password for svc_report from 10.0.5.20 port 41164 ssh2
+2026-12-03T10:43:52.000000+00:00 srv-app01 sshd[13132]: Failed password for svc_report from 10.0.5.20 port 48694 ssh2
+2026-12-03T10:44:52.000000+00:00 srv-app01 sshd[32281]: Failed password for svc_report from 10.0.5.20 port 46502 ssh2
+2026-12-03T10:45:53.000000+00:00 srv-app01 sshd[21478]: Failed password for svc_report from 10.0.5.20 port 34871 ssh2
+2026-12-03T10:46:52.000000+00:00 srv-app01 sshd[24401]: Failed password for svc_report from 10.0.5.20 port 47789 ssh2
+2026-12-03T10:47:50.000000+00:00 srv-app01 sshd[31021]: Failed password for svc_report from 10.0.5.20 port 55509 ssh2
+2026-12-03T10:48:51.000000+00:00 srv-app01 sshd[19480]: Failed password for svc_report from 10.0.5.20 port 49109 ssh2
+2026-12-03T10:49:49.000000+00:00 srv-app01 sshd[11132]: Failed password for erin from 10.0.1.15 port 36518 ssh2
+2026-12-03T10:49:53.000000+00:00 srv-app01 sshd[54713]: Failed password for svc_report from 10.0.5.20 port 43298 ssh2
+2026-12-03T10:49:58.000000+00:00 srv-app01 sshd[25473]: Accepted password for erin from 10.0.1.15 port 43673 ssh2
+2026-12-03T10:50:51.000000+00:00 srv-app01 sshd[25909]: Failed password for svc_report from 10.0.5.20 port 36072 ssh2
+2026-12-03T10:51:49.000000+00:00 srv-app01 sshd[53342]: Failed password for svc_report from 10.0.5.20 port 45470 ssh2
+2026-12-03T10:52:51.000000+00:00 srv-app01 sshd[47760]: Failed password for svc_report from 10.0.5.20 port 47431 ssh2
+2026-12-03T10:53:49.000000+00:00 srv-app01 sshd[23399]: Failed password for svc_report from 10.0.5.20 port 42914 ssh2
+2026-12-03T10:54:23.000000+00:00 srv-app01 sshd[56796]: Accepted password for dave from 10.0.1.14 port 58851 ssh2
+2026-12-03T10:54:47.000000+00:00 srv-app01 sshd[15811]: Failed password for svc_report from 10.0.5.20 port 40521 ssh2
+2026-12-03T10:55:46.000000+00:00 srv-app01 sshd[53858]: Failed password for svc_report from 10.0.5.20 port 47940 ssh2
+2026-12-03T10:56:45.000000+00:00 srv-app01 sshd[13937]: Failed password for svc_report from 10.0.5.20 port 45037 ssh2
+2026-12-03T10:57:46.000000+00:00 srv-app01 sshd[21750]: Failed password for svc_report from 10.0.5.20 port 47006 ssh2
+2026-12-03T10:58:47.000000+00:00 srv-app01 sshd[17722]: Failed password for svc_report from 10.0.5.20 port 59909 ssh2
+2026-12-03T10:59:48.000000+00:00 srv-app01 sshd[40891]: Failed password for svc_report from 10.0.5.20 port 42390 ssh2
+2026-12-03T11:00:47.000000+00:00 srv-app01 sshd[36547]: Failed password for svc_report from 10.0.5.20 port 53655 ssh2
+2026-12-03T11:01:48.000000+00:00 srv-app01 sshd[5187]: Failed password for svc_report from 10.0.5.20 port 38715 ssh2
+2026-12-03T11:02:46.000000+00:00 srv-app01 sshd[21852]: Failed password for svc_report from 10.0.5.20 port 37055 ssh2
+2026-12-03T11:03:45.000000+00:00 srv-app01 sshd[53688]: Failed password for svc_report from 10.0.5.20 port 37880 ssh2
+2026-12-03T11:04:46.000000+00:00 srv-app01 sshd[15994]: Failed password for svc_report from 10.0.5.20 port 37359 ssh2
+2026-12-03T11:05:44.000000+00:00 srv-app01 sshd[13702]: Failed password for svc_report from 10.0.5.20 port 55299 ssh2
+2026-12-03T11:06:45.000000+00:00 srv-app01 sshd[63498]: Failed password for svc_report from 10.0.5.20 port 53805 ssh2
+2026-12-03T11:07:45.000000+00:00 srv-app01 sshd[40579]: Failed password for svc_report from 10.0.5.20 port 49399 ssh2
+2026-12-03T11:08:46.000000+00:00 srv-app01 sshd[48948]: Failed password for svc_report from 10.0.5.20 port 56089 ssh2
+2026-12-03T11:09:46.000000+00:00 srv-app01 sshd[61447]: Failed password for svc_report from 10.0.5.20 port 38985 ssh2
+2026-12-03T11:10:47.000000+00:00 srv-app01 sshd[19101]: Failed password for svc_report from 10.0.5.20 port 49145 ssh2
+2026-12-03T11:11:49.000000+00:00 srv-app01 sshd[27456]: Failed password for svc_report from 10.0.5.20 port 50161 ssh2
+2026-12-03T11:12:50.000000+00:00 srv-app01 sshd[14204]: Failed password for svc_report from 10.0.5.20 port 41113 ssh2
+2026-12-03T11:13:49.000000+00:00 srv-app01 sshd[56594]: Failed password for svc_report from 10.0.5.20 port 36240 ssh2
+2026-12-03T11:37:11.000000+00:00 srv-app01 sshd[57155]: Accepted password for bob from 10.0.1.12 port 57227 ssh2
+2026-12-03T11:40:05.000000+00:00 srv-app01 sshd[35777]: Failed password for deploy from 10.0.5.11 port 44650 ssh2
+2026-12-03T11:40:25.000000+00:00 srv-app01 sshd[10763]: Accepted password for deploy from 10.0.5.11 port 36156 ssh2
+2026-12-03T11:55:10.000000+00:00 srv-app01 sshd[56608]: Accepted password for erin from 10.0.1.15 port 47042 ssh2
+2026-12-03T12:00:02.000000+00:00 srv-app01 sshd[22207]: Accepted password for monitor from 10.0.5.12 port 49187 ssh2
+2026-12-03T12:00:46.000000+00:00 srv-app01 sshd[51635]: Failed password for carol from 10.0.1.13 port 41118 ssh2
+2026-12-03T12:00:57.000000+00:00 srv-app01 sshd[8270]: Failed password for carol from 10.0.1.13 port 37817 ssh2
+2026-12-03T12:01:05.000000+00:00 srv-app01 sshd[39407]: Accepted password for carol from 10.0.1.13 port 55481 ssh2
+2026-12-03T12:14:07.000000+00:00 srv-app01 sshd[35943]: Accepted password for bob from 10.0.1.12 port 45650 ssh2
+2026-12-03T12:48:55.000000+00:00 srv-app01 sshd[5360]: Accepted password for grace from 10.0.1.17 port 45090 ssh2
+2026-12-03T13:00:00.000000+00:00 srv-app01 sshd[39727]: Failed password for emp02 from 198.51.100.101 port 47162 ssh2
+2026-12-03T13:00:55.000000+00:00 srv-app01 sshd[43390]: Failed password for alice from 198.51.100.102 port 47813 ssh2
+2026-12-03T13:01:49.000000+00:00 srv-app01 sshd[38822]: Failed password for emp03 from 198.51.100.103 port 48194 ssh2
+2026-12-03T13:02:37.000000+00:00 srv-app01 sshd[37567]: Failed password for dave from 198.51.100.104 port 54011 ssh2
+2026-12-03T13:03:24.000000+00:00 srv-app01 sshd[64497]: Failed password for emp07 from 198.51.100.105 port 36259 ssh2
+2026-12-03T13:03:30.000000+00:00 srv-app01 sshd[2586]: Accepted password for erin from 10.0.1.15 port 54898 ssh2
+2026-12-03T13:04:24.000000+00:00 srv-app01 sshd[49028]: Failed password for emp08 from 198.51.100.106 port 48714 ssh2
+2026-12-03T13:05:12.000000+00:00 srv-app01 sshd[33556]: Failed password for emp04 from 198.51.100.107 port 59582 ssh2
+2026-12-03T13:06:08.000000+00:00 srv-app01 sshd[6998]: Failed password for emp06 from 198.51.100.108 port 42180 ssh2
+2026-12-03T13:07:03.000000+00:00 srv-app01 sshd[9055]: Failed password for bob from 198.51.100.109 port 54620 ssh2
+2026-12-03T13:08:03.000000+00:00 srv-app01 sshd[49378]: Failed password for carol from 198.51.100.110 port 39504 ssh2
+2026-12-03T13:08:50.000000+00:00 srv-app01 sshd[31361]: Failed password for frank from 198.51.100.111 port 55673 ssh2
+2026-12-03T13:09:38.000000+00:00 srv-app01 sshd[7744]: Failed password for emp01 from 198.51.100.112 port 55076 ssh2
+2026-12-03T13:10:32.000000+00:00 srv-app01 sshd[46237]: Failed password for emp02 from 198.51.100.113 port 50589 ssh2
+2026-12-03T13:11:16.000000+00:00 srv-app01 sshd[29936]: Failed password for emp06 from 198.51.100.114 port 48479 ssh2
+2026-12-03T13:12:02.000000+00:00 srv-app01 sshd[11656]: Failed password for emp04 from 198.51.100.115 port 38869 ssh2
+2026-12-03T13:12:44.000000+00:00 srv-app01 sshd[25508]: Failed password for dave from 198.51.100.116 port 32999 ssh2
+2026-12-03T13:13:37.000000+00:00 srv-app01 sshd[7393]: Failed password for emp07 from 198.51.100.117 port 41454 ssh2
+2026-12-03T13:14:30.000000+00:00 srv-app01 sshd[23695]: Failed password for emp03 from 198.51.100.118 port 34174 ssh2
+2026-12-03T13:15:20.000000+00:00 srv-app01 sshd[7804]: Failed password for bob from 198.51.100.119 port 50992 ssh2
+2026-12-03T13:16:17.000000+00:00 srv-app01 sshd[56725]: Failed password for emp01 from 198.51.100.120 port 43301 ssh2
+2026-12-03T13:17:11.000000+00:00 srv-app01 sshd[14135]: Failed password for frank from 198.51.100.121 port 33504 ssh2
+2026-12-03T13:18:04.000000+00:00 srv-app01 sshd[43198]: Failed password for alice from 198.51.100.122 port 44446 ssh2
+2026-12-03T13:18:45.000000+00:00 srv-app01 sshd[15437]: Failed password for emp08 from 198.51.100.123 port 43422 ssh2
+2026-12-03T13:19:31.000000+00:00 srv-app01 sshd[58036]: Failed password for carol from 198.51.100.124 port 36793 ssh2
+2026-12-03T13:20:24.000000+00:00 srv-app01 sshd[29161]: Failed password for emp08 from 198.51.100.125 port 47999 ssh2
+2026-12-03T13:21:11.000000+00:00 srv-app01 sshd[5868]: Failed password for emp01 from 198.51.100.126 port 33143 ssh2
+2026-12-03T13:21:59.000000+00:00 srv-app01 sshd[43596]: Failed password for frank from 198.51.100.127 port 55623 ssh2
+2026-12-03T13:22:52.000000+00:00 srv-app01 sshd[7463]: Failed password for alice from 198.51.100.128 port 39945 ssh2
+2026-12-03T13:23:47.000000+00:00 srv-app01 sshd[60607]: Failed password for dave from 198.51.100.129 port 36189 ssh2
+2026-12-03T13:24:27.000000+00:00 srv-app01 sshd[62839]: Failed password for emp03 from 198.51.100.130 port 39358 ssh2
+2026-12-03T13:25:19.000000+00:00 srv-app01 sshd[42239]: Failed password for emp07 from 198.51.100.131 port 39698 ssh2
+2026-12-03T13:26:09.000000+00:00 srv-app01 sshd[18029]: Failed password for emp04 from 198.51.100.132 port 34163 ssh2
+2026-12-03T13:27:01.000000+00:00 srv-app01 sshd[52766]: Failed password for emp02 from 198.51.100.133 port 45776 ssh2
+2026-12-03T13:27:46.000000+00:00 srv-app01 sshd[4577]: Failed password for bob from 198.51.100.134 port 36403 ssh2
+2026-12-03T13:28:40.000000+00:00 srv-app01 sshd[8517]: Failed password for emp06 from 198.51.100.135 port 42734 ssh2
+2026-12-03T13:29:24.000000+00:00 srv-app01 sshd[3731]: Accepted password for carol from 198.51.100.136 port 35134 ssh2
+2026-12-03T14:02:00.000000+00:00 srv-app01 sshd[42356]: Failed password for root from 203.0.113.45 port 49210 ssh2
+2026-12-03T14:02:06.000000+00:00 srv-app01 sshd[45796]: Failed password for root from 203.0.113.45 port 60694 ssh2
+2026-12-03T14:02:16.000000+00:00 srv-app01 sshd[54960]: Failed password for root from 203.0.113.45 port 58933 ssh2
+2026-12-03T14:02:24.000000+00:00 srv-app01 sshd[45068]: Failed password for root from 203.0.113.45 port 54953 ssh2
+2026-12-03T14:02:34.000000+00:00 srv-app01 sshd[16712]: Failed password for root from 203.0.113.45 port 41258 ssh2
+2026-12-03T14:02:42.000000+00:00 srv-app01 sshd[20232]: Failed password for root from 203.0.113.45 port 45804 ssh2
+2026-12-03T14:02:52.000000+00:00 srv-app01 sshd[41845]: Failed password for root from 203.0.113.45 port 38872 ssh2
+2026-12-03T14:02:59.000000+00:00 srv-app01 sshd[53856]: Failed password for root from 203.0.113.45 port 38281 ssh2
+2026-12-03T14:03:05.000000+00:00 srv-app01 sshd[42971]: Failed password for root from 203.0.113.45 port 56088 ssh2
+2026-12-03T14:03:11.000000+00:00 srv-app01 sshd[23047]: Failed password for root from 203.0.113.45 port 48865 ssh2
+2026-12-03T14:03:18.000000+00:00 srv-app01 sshd[54411]: Failed password for root from 203.0.113.45 port 51554 ssh2
+2026-12-03T14:03:26.000000+00:00 srv-app01 sshd[28894]: Failed password for root from 203.0.113.45 port 53342 ssh2
+2026-12-03T14:03:32.000000+00:00 srv-app01 sshd[48255]: Failed password for root from 203.0.113.45 port 60612 ssh2
+2026-12-03T14:03:39.000000+00:00 srv-app01 sshd[28629]: Failed password for root from 203.0.113.45 port 54514 ssh2
+2026-12-03T14:03:45.000000+00:00 srv-app01 sshd[23554]: Failed password for root from 203.0.113.45 port 47825 ssh2
+2026-12-03T14:03:54.000000+00:00 srv-app01 sshd[26425]: Failed password for root from 203.0.113.45 port 52122 ssh2
+2026-12-03T14:04:02.000000+00:00 srv-app01 sshd[50378]: Failed password for root from 203.0.113.45 port 39451 ssh2
+2026-12-03T14:04:11.000000+00:00 srv-app01 sshd[30996]: Failed password for root from 203.0.113.45 port 47082 ssh2
+2026-12-03T14:04:19.000000+00:00 srv-app01 sshd[43699]: Failed password for root from 203.0.113.45 port 60057 ssh2
+2026-12-03T14:04:26.000000+00:00 srv-app01 sshd[61693]: Failed password for root from 203.0.113.45 port 48656 ssh2
+2026-12-03T14:04:34.000000+00:00 srv-app01 sshd[56054]: Failed password for root from 203.0.113.45 port 33318 ssh2
+2026-12-03T14:04:42.000000+00:00 srv-app01 sshd[36240]: Failed password for root from 203.0.113.45 port 59456 ssh2
+2026-12-03T14:04:49.000000+00:00 srv-app01 sshd[55681]: Failed password for root from 203.0.113.45 port 37833 ssh2
+2026-12-03T14:04:57.000000+00:00 srv-app01 sshd[30860]: Failed password for root from 203.0.113.45 port 33834 ssh2
+2026-12-03T14:05:03.000000+00:00 srv-app01 sshd[61214]: Failed password for root from 203.0.113.45 port 51726 ssh2
+2026-12-03T14:05:13.000000+00:00 srv-app01 sshd[13701]: Failed password for root from 203.0.113.45 port 57935 ssh2
+2026-12-03T14:05:20.000000+00:00 srv-app01 sshd[58841]: Failed password for root from 203.0.113.45 port 36448 ssh2
+2026-12-03T14:05:30.000000+00:00 srv-app01 sshd[6948]: Failed password for root from 203.0.113.45 port 47308 ssh2
+2026-12-03T14:05:37.000000+00:00 srv-app01 sshd[7075]: Failed password for root from 203.0.113.45 port 47890 ssh2
+2026-12-03T14:05:44.000000+00:00 srv-app01 sshd[8876]: Failed password for root from 203.0.113.45 port 36796 ssh2
+2026-12-03T14:05:53.000000+00:00 srv-app01 sshd[3297]: Failed password for root from 203.0.113.45 port 53383 ssh2
+2026-12-03T14:06:02.000000+00:00 srv-app01 sshd[55904]: Failed password for root from 203.0.113.45 port 41006 ssh2
+2026-12-03T14:06:10.000000+00:00 srv-app01 sshd[47311]: Failed password for root from 203.0.113.45 port 54241 ssh2
+2026-12-03T14:06:20.000000+00:00 srv-app01 sshd[34944]: Failed password for root from 203.0.113.45 port 59424 ssh2
+2026-12-03T14:06:27.000000+00:00 srv-app01 sshd[36367]: Failed password for root from 203.0.113.45 port 45695 ssh2
+2026-12-03T14:06:35.000000+00:00 srv-app01 sshd[17150]: Failed password for root from 203.0.113.45 port 49030 ssh2
+2026-12-03T14:06:41.000000+00:00 srv-app01 sshd[52020]: Failed password for root from 203.0.113.45 port 33129 ssh2
+2026-12-03T14:06:48.000000+00:00 srv-app01 sshd[17846]: Failed password for root from 203.0.113.45 port 43028 ssh2
+2026-12-03T14:06:54.000000+00:00 srv-app01 sshd[25987]: Failed password for root from 203.0.113.45 port 36121 ssh2
+2026-12-03T14:07:02.000000+00:00 srv-app01 sshd[27652]: Failed password for root from 203.0.113.45 port 35587 ssh2
+2026-12-03T14:07:11.000000+00:00 srv-app01 sshd[10476]: Failed password for root from 203.0.113.45 port 33124 ssh2
+2026-12-03T14:07:19.000000+00:00 srv-app01 sshd[61897]: Failed password for root from 203.0.113.45 port 49905 ssh2
+2026-12-03T14:07:25.000000+00:00 srv-app01 sshd[41268]: Failed password for root from 203.0.113.45 port 35129 ssh2
+2026-12-03T14:07:32.000000+00:00 srv-app01 sshd[44969]: Failed password for root from 203.0.113.45 port 36506 ssh2
+2026-12-03T14:07:42.000000+00:00 srv-app01 sshd[58974]: Failed password for root from 203.0.113.45 port 46939 ssh2
+2026-12-03T14:07:50.000000+00:00 srv-app01 sshd[4492]: Failed password for root from 203.0.113.45 port 55047 ssh2
+2026-12-03T14:07:57.000000+00:00 srv-app01 sshd[6202]: Failed password for root from 203.0.113.45 port 39400 ssh2
+2026-12-03T14:08:06.000000+00:00 srv-app01 sshd[50210]: Failed password for root from 203.0.113.45 port 54292 ssh2
+2026-12-03T14:08:15.000000+00:00 srv-app01 sshd[8741]: Failed password for root from 203.0.113.45 port 51054 ssh2
+2026-12-03T14:08:24.000000+00:00 srv-app01 sshd[38394]: Failed password for root from 203.0.113.45 port 46870 ssh2
+2026-12-03T14:08:31.000000+00:00 srv-app01 sshd[55102]: Failed password for root from 203.0.113.45 port 49460 ssh2
+2026-12-03T14:08:39.000000+00:00 srv-app01 sshd[3465]: Failed password for root from 203.0.113.45 port 44474 ssh2
+2026-12-03T14:08:46.000000+00:00 srv-app01 sshd[47905]: Failed password for root from 203.0.113.45 port 51714 ssh2
+2026-12-03T14:08:53.000000+00:00 srv-app01 sshd[23023]: Failed password for root from 203.0.113.45 port 45030 ssh2
+2026-12-03T14:09:03.000000+00:00 srv-app01 sshd[20543]: Failed password for root from 203.0.113.45 port 54604 ssh2
+2026-12-03T14:09:13.000000+00:00 srv-app01 sshd[29888]: Failed password for root from 203.0.113.45 port 50561 ssh2
+2026-12-03T14:09:21.000000+00:00 srv-app01 sshd[3508]: Failed password for root from 203.0.113.45 port 47132 ssh2
+2026-12-03T14:09:31.000000+00:00 srv-app01 sshd[49397]: Failed password for root from 203.0.113.45 port 56733 ssh2
+2026-12-03T14:09:40.000000+00:00 srv-app01 sshd[7799]: Failed password for root from 203.0.113.45 port 33708 ssh2
+2026-12-03T14:09:50.000000+00:00 srv-app01 sshd[42146]: Failed password for root from 203.0.113.45 port 33108 ssh2
+2026-12-03T14:09:59.000000+00:00 srv-app01 sshd[5859]: Failed password for root from 203.0.113.45 port 33420 ssh2
+2026-12-03T14:10:07.000000+00:00 srv-app01 sshd[29997]: Failed password for root from 203.0.113.45 port 41645 ssh2
+2026-12-03T14:10:14.000000+00:00 srv-app01 sshd[18560]: Failed password for root from 203.0.113.45 port 60443 ssh2
+2026-12-03T14:10:21.000000+00:00 srv-app01 sshd[63944]: Failed password for root from 203.0.113.45 port 50417 ssh2
+2026-12-03T14:10:31.000000+00:00 srv-app01 sshd[21560]: Failed password for root from 203.0.113.45 port 33608 ssh2
+2026-12-03T14:10:40.000000+00:00 srv-app01 sshd[25359]: Failed password for root from 203.0.113.45 port 47532 ssh2
+2026-12-03T14:10:46.000000+00:00 srv-app01 sshd[22118]: Failed password for root from 203.0.113.45 port 33829 ssh2
+2026-12-03T14:10:52.000000+00:00 srv-app01 sshd[10188]: Failed password for root from 203.0.113.45 port 53875 ssh2
+2026-12-03T14:10:58.000000+00:00 srv-app01 sshd[28063]: Failed password for root from 203.0.113.45 port 42685 ssh2
+2026-12-03T14:11:05.000000+00:00 srv-app01 sshd[53291]: Failed password for root from 203.0.113.45 port 41651 ssh2
+2026-12-03T14:11:12.000000+00:00 srv-app01 sshd[51448]: Failed password for root from 203.0.113.45 port 43011 ssh2
+2026-12-03T14:11:21.000000+00:00 srv-app01 sshd[7318]: Failed password for root from 203.0.113.45 port 44336 ssh2
+2026-12-03T14:11:31.000000+00:00 srv-app01 sshd[4881]: Failed password for root from 203.0.113.45 port 58768 ssh2
+2026-12-03T14:11:37.000000+00:00 srv-app01 sshd[50492]: Failed password for root from 203.0.113.45 port 39859 ssh2
+2026-12-03T14:11:38.000000+00:00 srv-app01 sshd[37541]: Accepted password for erin from 10.0.1.15 port 36826 ssh2
+2026-12-03T14:11:46.000000+00:00 srv-app01 sshd[29288]: Failed password for root from 203.0.113.45 port 43601 ssh2
+2026-12-03T14:11:55.000000+00:00 srv-app01 sshd[25598]: Failed password for root from 203.0.113.45 port 51443 ssh2
+2026-12-03T14:12:05.000000+00:00 srv-app01 sshd[31397]: Failed password for root from 203.0.113.45 port 42023 ssh2
+2026-12-03T14:12:14.000000+00:00 srv-app01 sshd[62445]: Failed password for root from 203.0.113.45 port 36360 ssh2
+2026-12-03T14:12:24.000000+00:00 srv-app01 sshd[34490]: Failed password for root from 203.0.113.45 port 44476 ssh2
+2026-12-03T14:12:32.000000+00:00 srv-app01 sshd[34980]: Failed password for root from 203.0.113.45 port 38889 ssh2
+2026-12-03T14:12:42.000000+00:00 srv-app01 sshd[60712]: Failed password for root from 203.0.113.45 port 36351 ssh2
+2026-12-03T14:12:48.000000+00:00 srv-app01 sshd[31138]: Failed password for root from 203.0.113.45 port 46679 ssh2
+2026-12-03T14:12:54.000000+00:00 srv-app01 sshd[30373]: Failed password for root from 203.0.113.45 port 48460 ssh2
+2026-12-03T14:13:04.000000+00:00 srv-app01 sshd[13371]: Failed password for root from 203.0.113.45 port 40037 ssh2
+2026-12-03T14:13:12.000000+00:00 srv-app01 sshd[45981]: Failed password for root from 203.0.113.45 port 52406 ssh2
+2026-12-03T14:13:20.000000+00:00 srv-app01 sshd[49274]: Failed password for root from 203.0.113.45 port 41500 ssh2
+2026-12-03T14:13:26.000000+00:00 srv-app01 sshd[18939]: Failed password for root from 203.0.113.45 port 48968 ssh2
+2026-12-03T14:15:41.000000+00:00 srv-app01 sshd[43016]: Accepted password for grace from 10.0.1.17 port 46104 ssh2
+2026-12-03T14:32:06.000000+00:00 srv-app01 sshd[8686]: Accepted password for grace from 10.0.1.17 port 43083 ssh2
+2026-12-03T14:53:27.000000+00:00 srv-app01 sshd[22996]: Accepted password for henry from 10.0.1.18 port 42229 ssh2
+2026-12-03T14:54:58.000000+00:00 srv-app01 sshd[9098]: Accepted password for frank from 10.0.1.16 port 58876 ssh2
+2026-12-03T15:30:00.000000+00:00 srv-app01 sshd[64355]: Failed password for ubuntu from 198.51.100.23 port 53029 ssh2
+2026-12-03T15:30:26.000000+00:00 srv-app01 sshd[35327]: Failed password for frank from 198.51.100.23 port 49516 ssh2
+2026-12-03T15:30:59.000000+00:00 srv-app01 sshd[48286]: Failed password for invalid user ec2-user from 198.51.100.23 port 47107 ssh2
+2026-12-03T15:31:26.000000+00:00 srv-app01 sshd[51406]: Failed password for alice from 198.51.100.23 port 50852 ssh2
+2026-12-03T15:31:53.000000+00:00 srv-app01 sshd[61137]: Failed password for invalid user admin from 198.51.100.23 port 48554 ssh2
+2026-12-03T15:32:28.000000+00:00 srv-app01 sshd[49998]: Failed password for sales from 198.51.100.23 port 41211 ssh2
+2026-12-03T15:33:00.000000+00:00 srv-app01 sshd[52924]: Failed password for invalid user git from 198.51.100.23 port 59991 ssh2
+2026-12-03T15:33:33.000000+00:00 srv-app01 sshd[45323]: Failed password for invalid user gitlab from 198.51.100.23 port 58881 ssh2
+2026-12-03T15:34:00.000000+00:00 srv-app01 sshd[56790]: Failed password for ubuntu from 198.51.100.23 port 45434 ssh2
+2026-12-03T15:34:29.000000+00:00 srv-app01 sshd[53180]: Failed password for dave from 198.51.100.23 port 45961 ssh2
+2026-12-03T15:35:02.000000+00:00 srv-app01 sshd[58271]: Failed password for invalid user ftp from 198.51.100.23 port 33924 ssh2
+2026-12-03T15:35:36.000000+00:00 srv-app01 sshd[3349]: Failed password for invalid user guest from 198.51.100.23 port 53455 ssh2
+2026-12-03T15:36:07.000000+00:00 srv-app01 sshd[52190]: Failed password for erin from 198.51.100.23 port 33247 ssh2
+2026-12-03T15:36:35.000000+00:00 srv-app01 sshd[13073]: Failed password for invalid user ftp from 198.51.100.23 port 42299 ssh2
+2026-12-03T15:37:08.000000+00:00 srv-app01 sshd[14466]: Failed password for invalid user www-data from 198.51.100.23 port 57210 ssh2
+2026-12-03T15:37:36.000000+00:00 srv-app01 sshd[24925]: Failed password for erin from 198.51.100.23 port 60905 ssh2
+2026-12-03T15:38:05.000000+00:00 srv-app01 sshd[42885]: Failed password for invalid user operator from 198.51.100.23 port 54090 ssh2
+2026-12-03T15:38:13.000000+00:00 srv-app01 sshd[22971]: Accepted password for carol from 10.0.1.13 port 37851 ssh2
+2026-12-03T15:38:36.000000+00:00 srv-app01 sshd[35925]: Failed password for invalid user test from 198.51.100.23 port 52394 ssh2
+2026-12-03T15:39:11.000000+00:00 srv-app01 sshd[35599]: Failed password for support from 198.51.100.23 port 47190 ssh2
+2026-12-03T15:39:46.000000+00:00 srv-app01 sshd[62298]: Failed password for carol from 198.51.100.23 port 46312 ssh2
+2026-12-03T15:40:16.000000+00:00 srv-app01 sshd[39967]: Failed password for henry from 198.51.100.23 port 33018 ssh2
+2026-12-03T15:40:48.000000+00:00 srv-app01 sshd[19719]: Failed password for bob from 198.51.100.23 port 53511 ssh2
+2026-12-03T15:40:51.000000+00:00 srv-app01 sshd[18372]: Accepted password for alice from 10.0.1.11 port 50993 ssh2
+2026-12-03T15:41:21.000000+00:00 srv-app01 sshd[22520]: Failed password for mysql from 198.51.100.23 port 42705 ssh2
+2026-12-03T15:41:36.000000+00:00 srv-app01 sshd[42250]: Accepted password for dave from 10.0.1.14 port 56504 ssh2
+2026-12-03T15:41:53.000000+00:00 srv-app01 sshd[48474]: Failed password for invalid user gitlab from 198.51.100.23 port 33064 ssh2
+2026-12-03T15:42:19.000000+00:00 srv-app01 sshd[39012]: Failed password for root from 198.51.100.23 port 49204 ssh2
+2026-12-03T15:42:47.000000+00:00 srv-app01 sshd[59256]: Failed password for alice from 198.51.100.23 port 38403 ssh2
+2026-12-03T15:43:15.000000+00:00 srv-app01 sshd[5973]: Failed password for grace from 198.51.100.23 port 42818 ssh2
+2026-12-03T15:43:41.000000+00:00 srv-app01 sshd[48612]: Failed password for invalid user jenkins from 198.51.100.23 port 37040 ssh2
+2026-12-03T15:44:11.000000+00:00 srv-app01 sshd[60393]: Failed password for frank from 198.51.100.23 port 36702 ssh2
+2026-12-03T15:44:36.000000+00:00 srv-app01 sshd[31651]: Failed password for postgres from 198.51.100.23 port 57206 ssh2
+2026-12-03T16:00:00.000000+00:00 srv-app01 sshd[24038]: Failed password for oracle from 192.0.2.77 port 41149 ssh2
+2026-12-03T16:01:33.000000+00:00 srv-app01 sshd[11685]: Failed password for oracle from 192.0.2.77 port 54211 ssh2
+2026-12-03T16:03:01.000000+00:00 srv-app01 sshd[17041]: Failed password for oracle from 192.0.2.77 port 33711 ssh2
+2026-12-03T16:04:35.000000+00:00 srv-app01 sshd[46649]: Failed password for oracle from 192.0.2.77 port 58952 ssh2
+2026-12-03T16:12:03.000000+00:00 srv-app01 sshd[7992]: Failed password for oracle from 192.0.2.77 port 41489 ssh2
+2026-12-03T16:13:28.000000+00:00 srv-app01 sshd[19221]: Failed password for oracle from 192.0.2.77 port 38410 ssh2
+2026-12-03T16:14:54.000000+00:00 srv-app01 sshd[39575]: Failed password for oracle from 192.0.2.77 port 47225 ssh2
+2026-12-03T16:16:29.000000+00:00 srv-app01 sshd[34882]: Failed password for oracle from 192.0.2.77 port 34277 ssh2
+2026-12-03T16:21:48.000000+00:00 srv-app01 sshd[63197]: Accepted password for henry from 10.0.1.18 port 38237 ssh2
+2026-12-03T16:23:36.000000+00:00 srv-app01 sshd[8052]: Failed password for oracle from 192.0.2.77 port 45267 ssh2
+2026-12-03T16:25:04.000000+00:00 srv-app01 sshd[21617]: Failed password for oracle from 192.0.2.77 port 50601 ssh2
+2026-12-03T16:26:30.000000+00:00 srv-app01 sshd[48927]: Failed password for oracle from 192.0.2.77 port 55700 ssh2
+2026-12-03T16:27:55.000000+00:00 srv-app01 sshd[41134]: Failed password for oracle from 192.0.2.77 port 37203 ssh2
+2026-12-03T16:36:45.000000+00:00 srv-app01 sshd[36522]: Failed password for oracle from 192.0.2.77 port 59714 ssh2
+2026-12-03T16:38:15.000000+00:00 srv-app01 sshd[43956]: Failed password for oracle from 192.0.2.77 port 44545 ssh2
+2026-12-03T16:39:41.000000+00:00 srv-app01 sshd[51389]: Failed password for oracle from 192.0.2.77 port 35029 ssh2
+2026-12-03T16:41:14.000000+00:00 srv-app01 sshd[26329]: Failed password for oracle from 192.0.2.77 port 52957 ssh2
+2026-12-03T17:10:00.000000+00:00 srv-app01 sshd[31329]: Failed password for invalid user gitlab from 198.51.100.77 port 54863 ssh2
+2026-12-03T17:10:27.000000+00:00 srv-app01 sshd[25557]: Failed password for invalid user jenkins from 198.51.100.77 port 59655 ssh2
+2026-12-03T17:10:53.000000+00:00 srv-app01 sshd[7286]: Failed password for bob from 198.51.100.77 port 54713 ssh2
+2026-12-03T17:11:27.000000+00:00 srv-app01 sshd[62759]: Failed password for invalid user guest from 198.51.100.77 port 48528 ssh2
+2026-12-03T17:11:53.000000+00:00 srv-app01 sshd[40752]: Failed password for invalid user www-data from 198.51.100.77 port 34975 ssh2
+2026-12-03T17:11:58.000000+00:00 srv-app01 sshd[51598]: Failed password for invalid user bobb from 10.0.1.12 port 36363 ssh2
+2026-12-03T17:12:13.000000+00:00 srv-app01 sshd[12094]: Accepted password for bob from 10.0.1.12 port 36949 ssh2
+2026-12-03T17:12:28.000000+00:00 srv-app01 sshd[33835]: Failed password for invalid user operator from 198.51.100.77 port 46386 ssh2
+2026-12-03T17:12:56.000000+00:00 srv-app01 sshd[20685]: Failed password for support from 198.51.100.77 port 44171 ssh2
+2026-12-03T17:13:27.000000+00:00 srv-app01 sshd[19805]: Failed password for frank from 198.51.100.77 port 34773 ssh2
+2026-12-03T17:13:53.000000+00:00 srv-app01 sshd[27872]: Failed password for alice from 198.51.100.77 port 37693 ssh2
+2026-12-03T17:14:27.000000+00:00 srv-app01 sshd[43027]: Failed password for invalid user admin from 198.51.100.77 port 47757 ssh2
+2026-12-03T17:14:55.000000+00:00 srv-app01 sshd[40944]: Failed password for invalid user ftp from 198.51.100.77 port 55650 ssh2
+2026-12-03T17:15:29.000000+00:00 srv-app01 sshd[47281]: Accepted password for sales from 198.51.100.77 port 52100 ssh2
+2026-12-03T17:45:42.000000+00:00 srv-app01 sshd[62100]: Accepted password for henry from 10.0.1.18 port 58961 ssh2
+2026-12-03T17:55:13.000000+00:00 srv-app01 sshd[64374]: Accepted password for carol from 10.0.1.13 port 51320 ssh2
+2026-12-03T17:55:41.000000+00:00 srv-app01 sshd[63084]: Failed password for invalid user alcie from 10.0.1.11 port 44176 ssh2
+2026-12-03T17:55:49.000000+00:00 srv-app01 sshd[22662]: Accepted password for alice from 10.0.1.11 port 60213 ssh2
+2026-12-03T18:00:02.000000+00:00 srv-app01 sshd[63293]: Accepted password for monitor from 10.0.5.12 port 55622 ssh2
+2026-12-03T19:20:00.000000+00:00 srv-app01 sshd[40038]: Failed password for henry from 203.0.113.200 port 33403 ssh2
+2026-12-03T19:20:09.000000+00:00 srv-app01 sshd[11833]: Failed password for henry from 203.0.113.200 port 59626 ssh2
+2026-12-03T19:20:17.000000+00:00 srv-app01 sshd[18012]: Failed password for henry from 203.0.113.200 port 38782 ssh2
+2026-12-03T19:20:22.000000+00:00 srv-app01 sshd[60737]: Accepted password for henry from 203.0.113.200 port 54001 ssh2
+2026-12-03T20:00:00.000000+00:00 srv-app01 sshd[24094]: Failed password for deploy from 192.0.2.150 port 35795 ssh2
+2026-12-03T20:11:05.000000+00:00 srv-app01 sshd[49585]: Failed password for deploy from 192.0.2.150 port 50687 ssh2
+2026-12-03T20:23:24.000000+00:00 srv-app01 sshd[56241]: Failed password for deploy from 192.0.2.150 port 47336 ssh2
+2026-12-03T20:34:34.000000+00:00 srv-app01 sshd[48191]: Failed password for deploy from 192.0.2.150 port 53662 ssh2
+2026-12-03T20:46:27.000000+00:00 srv-app01 sshd[2858]: Accepted password for deploy from 192.0.2.150 port 45265 ssh2
+2026-12-03T21:30:00.000000+00:00 srv-app01 sshd[23894]: Failed password for emp05 from 192.0.2.60 port 42481 ssh2
+2026-12-03T21:31:35.000000+00:00 srv-app01 sshd[36351]: Failed password for emp05 from 192.0.2.61 port 38037 ssh2
+2026-12-03T21:31:50.000000+00:00 srv-app01 sshd[17845]: Accepted password for emp05 from 192.0.2.61 port 39280 ssh2

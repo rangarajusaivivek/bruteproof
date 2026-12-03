@@ -7,11 +7,16 @@
     "ssh_brute_force",
     "password_spraying",
     "long_window_brute_force",
-    "success_after_failures"
+    "success_after_failures",
+    "attacker_username",
+    "distributed_account_attack",
+    "distributed_spray",
+    "account_success_after_distributed_failures"
   ],
   "tuning": {
     "spray_allowlist": [],
-    "page_internal_sources": true
+    "page_internal_sources": true,
+    "known_sources_users": 0
   },
   "summary": {
     "TP": 3,
@@ -19,12 +24,13 @@
     "FN": 0,
     "TN": 1,
     "attack_events": 133,
-    "attack_events_covered": 110
+    "attack_events_covered": 118
   },
   "campaigns": {
     "benign": {
       "kind": "benign",
       "events": 46,
+      "src_ips": 11,
       "rules_fired": [],
       "first_alert": null,
       "events_covered": 0,
@@ -34,6 +40,7 @@
     "bruteforce": {
       "kind": "attack",
       "events": 87,
+      "src_ips": 1,
       "rules_fired": [
         "long_window_brute_force",
         "ssh_brute_force"
@@ -48,19 +55,22 @@
     "spray": {
       "kind": "attack",
       "events": 30,
+      "src_ips": 1,
       "rules_fired": [
+        "attacker_username",
         "password_spraying"
       ],
-      "first_alert": "2026-12-03T15:35:02+00:00",
-      "latency_s": 302.0,
-      "latency": "5m02s",
-      "events_covered": 20,
-      "events_before_alert": 10,
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "latency_s": 59.0,
+      "latency": "59s",
+      "events_covered": 28,
+      "events_before_alert": 2,
       "outcome": "TP"
     },
     "slow_bruteforce": {
       "kind": "attack",
       "events": 16,
+      "src_ips": 1,
       "rules_fired": [
         "long_window_brute_force"
       ],
@@ -83,6 +93,8 @@
       "hits": 83,
       "severity": "high",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 5 failures for root in 5m"
     },
     {
@@ -95,7 +107,22 @@
       "hits": 78,
       "severity": "medium",
       "campaign": "bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 failures for root in 60m"
+    },
+    {
+      "rule": "attacker_username",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:30:59+00:00",
+      "hits": 12,
+      "severity": "medium",
+      "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
+      "detail": "tried attacker-dictionary username 'ec2-user'"
     },
     {
       "rule": "password_spraying",
@@ -106,6 +133,8 @@
       "hits": 20,
       "severity": "high",
       "campaign": "spray",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 distinct failed accounts in 10m"
     },
     {
@@ -118,6 +147,8 @@
       "hits": 7,
       "severity": "medium",
       "campaign": "slow_bruteforce",
+      "contributing_ips": 1,
+      "benign_ips_in_alert": 0,
       "detail": ">= 10 failures for oracle in 60m"
     }
   ],

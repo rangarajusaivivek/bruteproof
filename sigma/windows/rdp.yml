@@ -1,0 +1,71 @@
+title: Windows Failed Remote Logon (RDP / network)
+id: 74b46b1a-6d6c-5cce-bcea-bc0df675868d
+name: win_rdp_failed_logon
+status: experimental
+description: |
+  Base event rule. 4625 failed logon with LogonType 3 (failed RDP under NLA
+  arrives as type 3) or 10 (RemoteInteractive) and a remote source address.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType:
+      - 3
+      - 10
+  local:
+    IpAddress:
+      - '-'
+      - '127.0.0.1'
+      - '::1'
+  condition: selection and not local
+level: informational
+---
+title: Windows RDP Brute-Force
+id: ec88b00d-212d-50ce-9305-8a6510646e6c
+name: win_rdp_brute_force
+status: experimental
+description: Five or more failed remote logons for one account from one source in 5 minutes. Same logic as ssh_brute_force, validated on the same scenarios exported as 4625/4624 (identical alerts).
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: event_count
+  rules:
+    - win_rdp_failed_logon
+  group-by:
+    - IpAddress
+    - TargetUserName
+  timespan: 5m
+  condition:
+    gte: 5
+falsepositives:
+  - 'Mapped drives or services with a stale password (internal). Route internal sources to tickets.'
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+---
+title: Windows Distributed Attack On One Account
+id: 015a4ce7-025d-5072-ac55-3b54a8a0c200
+name: win_rdp_distributed_account_attack
+status: experimental
+description: Five or more distinct source addresses failing remote logon for one account in 30 minutes.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: value_count
+  rules:
+    - win_rdp_failed_logon
+  group-by:
+    - TargetUserName
+  timespan: 30m
+  condition:
+    field: IpAddress
+    gte: 5
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1110.001

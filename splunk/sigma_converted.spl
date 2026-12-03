@@ -1,9 +1,9 @@
 ``` Auto-converted by pySigma (sigma/convert.py) -- regenerate, do not hand-edit. ```
-``` Prepend: index=linux sourcetype=linux_secure  (the Sigma logsource has no Splunk mapping here). ```
+``` Prepend the index/sourcetype (the Sigma logsources have no Splunk mapping here). ```
 ``` CAVEAT: pySigma's Splunk 'stats' method uses FIXED bins (bin _time span=...), not rolling windows. ```
-``` See detection/fixed_bin_check.py for what that costs on the test data. ```
+``` detection/fixed_bin_check.py measures what that costs. The validated searches are in detections.spl. ```
 
-``` SSH Low-and-Slow Brute-Force ```
+``` SSH Low-and-Slow Brute-Force [medium] ```
 EventType="Failed password"
 
 | bin _time span=60m
@@ -11,7 +11,7 @@ EventType="Failed password"
 
 | search event_count >= 10
 
-``` SSH Password Spraying ```
+``` SSH Password Spraying [high] ```
 EventType="Failed password"
 
 | bin _time span=10m
@@ -19,7 +19,7 @@ EventType="Failed password"
 
 | search value_count >= 10
 
-``` SSH Brute-Force Login Attempts ```
+``` SSH Brute-Force Login Attempts [high] ```
 EventType="Failed password"
 
 | bin _time span=5m
@@ -27,7 +27,7 @@ EventType="Failed password"
 
 | search event_count >= 5
 
-``` SSH Successful Login After Failures From External Source ```
+``` SSH Successful Login After Failures From External Source [critical] ```
 | multisearch
 [ search EventType="Failed password"
 
@@ -42,3 +42,54 @@ EventType="Failed password"
 
 | search event_type_count >= 2
 | where first_ssh_three_failures_60m < first_ssh_accepted_password_external
+
+``` SSH Distributed Attack On One Account [high] ```
+EventType="Failed password" NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16")
+
+| bin _time span=30m
+| stats dc(src_ip) as value_count by _time user
+
+| search value_count >= 5
+
+``` SSH Distributed Password Spray (Sigma approximation) [low] ```
+EventType="Failed password" NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16")
+
+| bin _time span=30m
+| stats dc(user) as value_count by _time
+
+| search value_count >= 10
+
+``` SSH Login After Distributed Failures On The Account [critical] ```
+| multisearch
+[ search EventType="Failed password" NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16")
+
+| bin _time span=60m
+| stats dc(src_ip) as value_count by _time user
+
+| search value_count >= 2 | eval event_type="ssh_ext_fail_sources_per_user" ]
+[ search EventType="Accepted password" NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16") | eval event_type="ssh_accepted_password_external" ]
+
+| bin _time span=60m
+| stats dc(event_type) as event_type_count values(src_ip) as src_ip earliest(eval(if(event_type="ssh_ext_fail_sources_per_user",_time,null()))) as first_ssh_ext_fail_sources_per_user earliest(eval(if(event_type="ssh_accepted_password_external",_time,null()))) as first_ssh_accepted_password_external by _time user
+
+| search event_type_count >= 2
+| where first_ssh_ext_fail_sources_per_user < first_ssh_accepted_password_external
+
+``` SSH Login Attempt With Attacker-Dictionary Username [medium] ```
+EventType="Failed password" invalid_user="invalid user" (user IN ("admin", "administrator", "admin1", "user", "user1", "test", "test1", "test2", "tester", "guest", "support", "default", "ubnt", "mikrotik", "pi", "ftp", "ftpuser", "git", "gitlab", "jenkins", "hadoop", "nagios", "zabbix", "oracle", "postgres", "mysql", "ubuntu", "centos", "debian", "ec2-user", "azureuser", "www-data", "web", "webmaster", "operator", "sales", "service", "system", "sysadmin", "dev", "devops", "deploy", "docker", "kafka", "elastic", "minecraft", "steam", "teamspeak", "vagrant", "ansible", "odoo", "ts3", "nproc", "super", "manager", "student")) NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16")
+
+``` Windows RDP Brute-Force [high] ```
+EventID=4625 (LogonType IN (3, 10)) NOT (IpAddress IN ("-", "127.0.0.1", "::1"))
+
+| bin _time span=5m
+| stats count as event_count by _time IpAddress TargetUserName
+
+| search event_count >= 5
+
+``` Windows Distributed Attack On One Account [high] ```
+EventID=4625 (LogonType IN (3, 10)) NOT (IpAddress IN ("-", "127.0.0.1", "::1"))
+
+| bin _time span=30m
+| stats dc(IpAddress) as value_count by _time TargetUserName
+
+| search value_count >= 5

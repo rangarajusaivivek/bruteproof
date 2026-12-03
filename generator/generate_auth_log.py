@@ -6,6 +6,10 @@ Profiles
 v1  The dataset described in the original report: benign noise (46 events)
     plus three attacks -- classic brute-force, password spray, and a
     low-and-slow brute-force kept under the 5-in-5 threshold on purpose.
+v3  v2 plus distributed attacks that defeat per-source counting (an
+    off-hours botnet and a residential-proxy spray that lands a password),
+    plus hard benign traffic (18 remote employees on home IPs, a traveller),
+    and a known_sources.json history file.
 v2  v1 plus production-style stressors the report predicted would cause
     trouble: a shared VPN/NAT egress IP on a password-expiry morning, an
     automation job retrying a stale credential, a remote employee who
@@ -65,6 +69,26 @@ class Event:
         else:
             msg = f"Failed password for invalid user {self.user} from {self.src_ip} port {port} ssh2"
         return f"{stamp} {HOST} sshd[{pid}]: {msg}"
+
+    def windows(self, rng: random.Random) -> str:
+        """The same event as a Windows Security record (JSON line), as exported by
+        Get-WinEvent. Failed RDP logons under NLA are LogonType 3; successful
+        interactive RDP sessions are LogonType 10."""
+        failed = self.result == "Failed"
+        rec = {
+            "TimeCreated": self.ts.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "EventID": 4625 if failed else 4624,
+            "Computer": "WIN-APP01.corp.example",
+            "TargetUserName": self.user,
+            "TargetDomainName": "CORP",
+            "IpAddress": self.src_ip,
+            "IpPort": str(rng.randint(32768, 60999)),
+            "LogonType": 3 if failed else 10,
+            "Status": "0xc000006d" if failed else "0x0",
+            "SubStatus": ("0xc000006a" if self.user in EXISTING else "0xc0000064") if failed else "0x0",
+            "WorkstationName": "-",
+        }
+        return json.dumps(rec, separators=(",", ":"))
 
 
 def at(h: int, m: int, s: int = 0) -> datetime:
@@ -198,6 +222,77 @@ def slow_then_success(rng: random.Random) -> list[Event]:
     return ev
 
 
+# ------------------------------------------------ v3 distributed attacks + context
+def botnet_root(rng: random.Random) -> list[Event]:
+    """Off-hours botnet: 40 sources, 1-3 attempts each, 45 minutes. No source
+    ever crosses a per-IP threshold. Mostly root, plus dictionary names."""
+    ev = []
+    ips = [f"203.0.113.{101 + i}" for i in range(40)]
+    names = ["root"] * 6 + ["admin", "ubnt", "test", "user", "support", "oracle"]
+    for ip in ips:
+        t = at(1, 0) + timedelta(seconds=rng.randint(0, 45 * 60))
+        for _ in range(rng.randint(1, 3)):
+            ev.append(Event(t, "Failed", rng.choice(names), ip, "botnet_root"))
+            t += timedelta(seconds=rng.randint(20, 90))
+    return ev
+
+
+def proxy_spray_compromise(rng: random.Random) -> list[Event]:
+    """Residential-proxy password spray: 12 VALID accounts x 3 password rounds,
+    every attempt from a different source IP, ~40-60 s apart. The third round
+    lands carol's password. No IP ever repeats, no dictionary usernames."""
+    accounts = ["emp01", "emp02", "emp03", "emp04", "emp06", "emp07", "emp08",
+                "alice", "bob", "carol", "dave", "frank"]
+    ips = iter(f"198.51.100.{101 + i}" for i in range(36))
+    ev, t = [], at(13, 0)
+    for rnd in range(3):
+        order = rng.sample(accounts, len(accounts))
+        if rnd == 2:
+            order.remove("carol")
+            order.append("carol")
+        for acct in order:
+            hit = rnd == 2 and acct == "carol"
+            ev.append(Event(t, "Accepted" if hit else "Failed", acct, next(ips), "proxy_spray_compromise"))
+            t += timedelta(seconds=rng.randint(40, 60))
+    return ev
+
+
+REMOTE_HOME = {f"emp{n:02d}": f"192.0.2.{9 + n}" for n in range(1, 19)}   # emp01..emp18
+
+
+def remote_workforce(rng: random.Random) -> list[Event]:
+    """Monday start of day: 18 remote employees, each from their own home IP,
+    0-2 typos then a successful login. Lots of external failures from many
+    sources on many accounts -- exactly what a naive distributed rule flags."""
+    EXISTING.update(REMOTE_HOME)
+    ev = []
+    for user, ip in REMOTE_HOME.items():
+        t = at(8, 50) + timedelta(seconds=rng.randint(0, 20 * 60))  # start-of-day cluster
+        for _ in range(rng.choice([0, 1, 1, 2])):
+            ev.append(Event(t, "Failed", user, ip, "benign_remote_workforce"))
+            t += timedelta(seconds=rng.randint(5, 40))
+        ev.append(Event(t, "Accepted", user, ip, "benign_remote_workforce"))
+    return ev
+
+
+def traveler(rng: random.Random) -> list[Event]:
+    """emp05 travelling: fails once on hotel Wi-Fi, once on a phone hotspot,
+    then logs in from the hotspot -- a source never seen before."""
+    t = at(21, 30)
+    return [Event(t, "Failed", "emp05", "192.0.2.60", "benign_traveler"),
+            Event(t + timedelta(seconds=95), "Failed", "emp05", "192.0.2.61", "benign_traveler"),
+            Event(t + timedelta(seconds=110), "Accepted", "emp05", "192.0.2.61", "benign_traveler")]
+
+
+def known_sources() -> dict:
+    """30-day history of each user's successful external login sources (as an
+    identity provider or a SIEM lookup would hold it). 3 of the 18 remote
+    employees are on new networks today; henry's home IP is known."""
+    ks = {u: [ip] for u, ip in REMOTE_HOME.items() if u not in ("emp04", "emp11", "emp17")}
+    ks["henry"] = ["203.0.113.200"]
+    return ks
+
+
 # ------------------------------------------------------------------------ main
 CAMPAIGN_META = {
     "bruteforce": ("attack", "T1110.001", "Classic brute-force: one IP, one account, fast"),
@@ -209,17 +304,23 @@ CAMPAIGN_META = {
     "benign_vpn": ("benign", None, "Shared VPN egress, 12 users fail once on password-expiry morning"),
     "benign_automation": ("benign", None, "Internal job retrying a rotated credential every 60 s"),
     "benign_remote": ("benign", None, "Employee on home IP, 3 typos then success"),
+    "botnet_root": ("attack", "T1110.001", "Off-hours botnet: 40 sources x 1-3 attempts, root + dictionary names"),
+    "proxy_spray_compromise": ("attack", "T1110.003", "Residential-proxy spray: 36 sources, 12 valid accounts x 3 rounds, lands carol"),
+    "benign_remote_workforce": ("benign", None, "18 remote employees, own home IPs, 0-2 typos then success"),
+    "benign_traveler": ("benign", None, "Employee fails from hotel and hotspot, logs in from new hotspot IP"),
 }
 
 
 def build(profile: str, seed: int) -> list[Event]:
     rng = random.Random(seed)
     ev = benign(rng) + brute_force(rng) + password_spray(rng) + slow_brute_force(rng)
-    if profile == "v2":
+    if profile in ("v2", "v3"):
         ev += vpn_password_expiry(rng) + stale_automation(rng) + remote_employee(rng)
         ev += password_spray(rng, ip="198.51.100.77", start=at(17, 10), n_accounts=12,
                              n_attempts=12, campaign="spray_compromise", hit="sales")
         ev += slow_then_success(rng)
+    if profile == "v3":
+        ev += botnet_root(rng) + proxy_spray_compromise(rng) + remote_workforce(rng) + traveler(rng)
     return sorted(ev)
 
 
@@ -249,9 +350,11 @@ def ground_truth(events: list[Event], profile: str, seed: int) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--profile", choices=["v1", "v2", "v3"], default="v1")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="data/v1")
+    ap.add_argument("--windows", action="store_true",
+                    help="also write security.jsonl: the same events as Windows 4625/4624 RDP logons")
     a = ap.parse_args()
     events = build(a.profile, a.seed)
     out = Path(a.out)
@@ -259,6 +362,11 @@ def main() -> None:
     line_rng = random.Random(a.seed + 1)  # pids/ports only; keeps event timing independent
     (out / "auth.log").write_text("\n".join(e.line(line_rng) for e in events) + "\n")
     (out / "ground_truth.json").write_text(json.dumps(ground_truth(events, a.profile, a.seed), indent=2))
+    if a.windows:
+        win_rng = random.Random(a.seed + 2)
+        (out / "security.jsonl").write_text("\n".join(e.windows(win_rng) for e in events) + "\n")
+    if a.profile == "v3":
+        (out / "known_sources.json").write_text(json.dumps(known_sources(), indent=2))
     print(f"{a.profile}: wrote {len(events)} events to {out/'auth.log'}")
 
 

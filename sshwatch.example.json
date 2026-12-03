@@ -1,0 +1,15 @@
+{
+  "_comment": "sshwatch config. Every value here is an input you own (inventory, history, policy), not something fitted to logs.",
+  "spray_allowlist": ["10.8.0.1"],
+  "never_block": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"],
+  "deny_valid_usernames": [],
+  "page_internal_sources": false,
+  "known_sources_file": "data/v3/known_sources.json",
+  "strike": {"failures": 3, "window_s": 3600},
+  "thresholds": {
+    "bf_count": 5,
+    "spray_users": 10,
+    "dist_spray_users": 10,
+    "dist_spray_grace_s": 300
+  }
+}

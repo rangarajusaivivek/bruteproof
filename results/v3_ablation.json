@@ -1,0 +1,209 @@
+{
+  "variants": [
+    {
+      "variant": "v3 full (8 rules + context)",
+      "TP": 7,
+      "FP": 1,
+      "FN": 0,
+      "TN": 5,
+      "attack_events": 272,
+      "attack_events_covered": 233,
+      "paging_alerts": 39,
+      "fp_campaigns": [
+        "benign_traveler"
+      ],
+      "fn_campaigns": []
+    },
+    {
+      "variant": "without resolution grace",
+      "TP": 7,
+      "FP": 2,
+      "FN": 0,
+      "TN": 4,
+      "attack_events": 272,
+      "attack_events_covered": 240,
+      "paging_alerts": 40,
+      "fp_campaigns": [
+        "benign_remote_workforce",
+        "benign_traveler"
+      ],
+      "fn_campaigns": []
+    },
+    {
+      "variant": "without known_sources history",
+      "TP": 7,
+      "FP": 2,
+      "FN": 0,
+      "TN": 4,
+      "attack_events": 272,
+      "attack_events_covered": 233,
+      "paging_alerts": 40,
+      "fp_campaigns": [
+        "benign_remote",
+        "benign_traveler"
+      ],
+      "fn_campaigns": []
+    },
+    {
+      "variant": "without any context/tuning",
+      "TP": 7,
+      "FP": 4,
+      "FN": 0,
+      "TN": 2,
+      "attack_events": 272,
+      "attack_events_covered": 233,
+      "paging_alerts": 43,
+      "fp_campaigns": [
+        "benign_vpn",
+        "benign_automation",
+        "benign_remote",
+        "benign_traveler"
+      ],
+      "fn_campaigns": []
+    },
+    {
+      "variant": "v2 rule set (4 rules)",
+      "TP": 5,
+      "FP": 0,
+      "FN": 2,
+      "TN": 6,
+      "attack_events": 272,
+      "attack_events_covered": 114,
+      "paging_alerts": 7,
+      "fp_campaigns": [],
+      "fn_campaigns": [
+        "botnet_root",
+        "proxy_spray_compromise"
+      ]
+    },
+    {
+      "variant": "v1 rule set (2 rules)",
+      "TP": 3,
+      "FP": 0,
+      "FN": 4,
+      "TN": 6,
+      "attack_events": 272,
+      "attack_events_covered": 106,
+      "paging_alerts": 3,
+      "fp_campaigns": [],
+      "fn_campaigns": [
+        "botnet_root",
+        "proxy_spray_compromise",
+        "slow_bruteforce",
+        "slow_compromise"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "start": "2026-12-03T01:03:09+00:00",
+      "end": "2026-12-03T01:44:52+00:00",
+      "severity": "high",
+      "alerts": 27,
+      "source_ips": 30,
+      "campaigns": [
+        "botnet_root"
+      ],
+      "rules": [
+        "attacker_username",
+        "distributed_account_attack"
+      ]
+    },
+    {
+      "start": "2026-12-03T13:13:37+00:00",
+      "end": "2026-12-03T13:29:24+00:00",
+      "severity": "critical",
+      "alerts": 2,
+      "source_ips": 12,
+      "campaigns": [
+        "proxy_spray_compromise"
+      ],
+      "rules": [
+        "account_success_after_distributed_failures",
+        "distributed_spray"
+      ]
+    },
+    {
+      "start": "2026-12-03T14:02:34+00:00",
+      "end": "2026-12-03T14:03:11+00:00",
+      "severity": "high",
+      "alerts": 2,
+      "source_ips": 1,
+      "campaigns": [
+        "bruteforce"
+      ],
+      "rules": [
+        "long_window_brute_force",
+        "ssh_brute_force"
+      ]
+    },
+    {
+      "start": "2026-12-03T15:30:59+00:00",
+      "end": "2026-12-03T15:35:02+00:00",
+      "severity": "high",
+      "alerts": 2,
+      "source_ips": 1,
+      "campaigns": [
+        "spray"
+      ],
+      "rules": [
+        "attacker_username",
+        "password_spraying"
+      ]
+    },
+    {
+      "start": "2026-12-03T16:25:04+00:00",
+      "end": "2026-12-03T16:25:04+00:00",
+      "severity": "medium",
+      "alerts": 1,
+      "source_ips": 1,
+      "campaigns": [
+        "slow_bruteforce"
+      ],
+      "rules": [
+        "long_window_brute_force"
+      ]
+    },
+    {
+      "start": "2026-12-03T17:10:00+00:00",
+      "end": "2026-12-03T17:15:29+00:00",
+      "severity": "critical",
+      "alerts": 3,
+      "source_ips": 1,
+      "campaigns": [
+        "spray_compromise"
+      ],
+      "rules": [
+        "attacker_username",
+        "password_spraying",
+        "success_after_failures"
+      ]
+    },
+    {
+      "start": "2026-12-03T20:46:27+00:00",
+      "end": "2026-12-03T20:46:27+00:00",
+      "severity": "critical",
+      "alerts": 1,
+      "source_ips": 1,
+      "campaigns": [
+        "slow_compromise"
+      ],
+      "rules": [
+        "success_after_failures"
+      ]
+    },
+    {
+      "start": "2026-12-03T21:31:50+00:00",
+      "end": "2026-12-03T21:31:50+00:00",
+      "severity": "critical",
+      "alerts": 1,
+      "source_ips": 2,
+      "campaigns": [
+        "benign_traveler"
+      ],
+      "rules": [
+        "account_success_after_distributed_failures"
+      ]
+    }
+  ]
+}
