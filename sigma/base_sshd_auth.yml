@@ -1,0 +1,53 @@
+title: SSH Failed Password
+id: d2d66b8e-f395-413b-a0d1-d4cd88cbdea8
+name: ssh_failed_password
+status: experimental
+description: |
+  Base event rule. Every sshd "Failed password" line, including attempts against
+  non-existent ("invalid user") accounts. Not meant to alert on its own; the
+  correlation rules in this folder reference it.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    EventType: 'Failed password'
+  condition: selection
+fields:
+  - src_ip
+  - user
+falsepositives:
+  - Every user typo. This rule is a building block, not an alert.
+level: informational
+---
+title: SSH Successful Password Login From External Source
+id: 52537f20-4832-404a-b377-aab0a4404f47
+name: ssh_accepted_password_external
+status: experimental
+description: |
+  Base event rule. sshd "Accepted password" from any address outside RFC 1918.
+  Used by the success-after-failures correlation.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    EventType: 'Accepted password'
+  internal:
+    src_ip|cidr:
+      - '10.0.0.0/8'
+      - '172.16.0.0/12'
+      - '192.168.0.0/16'
+  condition: selection and not internal
+fields:
+  - src_ip
+  - user
+falsepositives:
+  - Remote staff logging in from home or travel IPs (expected; context for the correlation).
+level: informational

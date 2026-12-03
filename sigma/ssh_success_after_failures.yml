@@ -1,0 +1,46 @@
+title: SSH Failures From Source
+id: 5cc73e5b-7453-46cb-82f8-9ab8f0b4fd16
+name: ssh_three_failures_60m
+status: experimental
+description: Intermediate correlation. Three or more failed SSH passwords from one source in 60 minutes.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: event_count
+  rules:
+    - ssh_failed_password
+  group-by:
+    - src_ip
+  timespan: 60m
+  condition:
+    gte: 3
+  generate: false
+level: low
+---
+title: SSH Successful Login After Failures From External Source
+id: ed813786-7f4e-4066-b0a3-ce4aad3f6d2d
+name: ssh_success_after_failures
+status: experimental
+description: |
+  Tier 2. A successful SSH password login from an external source that produced
+  3 or more failed passwords in the preceding 60 minutes. This is the alert that
+  matters most: the attacker got in. Catches compromises that stay under every
+  count threshold (measured: 192.0.2.150, 4 failures ~12 min apart, then success).
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: temporal_ordered
+  rules:
+    - ssh_three_failures_60m
+    - ssh_accepted_password_external
+  group-by:
+    - src_ip
+  timespan: 60m
+falsepositives:
+  - 'Remote employee who mistypes from a home IP (measured in v2: henry from 203.0.113.200). Triage: confirm with the user; one message closes it.'
+level: critical
+tags:
+  - attack.credential-access
+  - attack.initial-access
+  - attack.t1110
+  - attack.t1078

@@ -1,0 +1,49 @@
+{
+  "datasets": [
+    {
+      "dataset": "data/v1",
+      "rolling_only": [],
+      "fixed_only": [],
+      "agree": 4
+    },
+    {
+      "dataset": "data/v2",
+      "rolling_only": [],
+      "fixed_only": [],
+      "agree": 11
+    }
+  ],
+  "straddle_demo": {
+    "rolling_fires": true,
+    "fixed_bin_fires": false
+  },
+  "shift_sweep": [
+    {
+      "dataset": "data/v1",
+      "offsets_tested": 60,
+      "fixed_bin_misses_by_rule_campaign": {
+        "long_window_brute_force [slow_bruteforce]": 11
+      },
+      "campaigns_fully_missed_by_fixed_bins": {
+        "slow_bruteforce": 11
+      }
+    },
+    {
+      "dataset": "data/v2",
+      "offsets_tested": 60,
+      "fixed_bin_misses_by_rule_campaign": {
+        "long_window_brute_force [slow_bruteforce]": 11,
+        "password_spraying [benign_vpn]": 24,
+        "password_spraying [spray_compromise]": 24,
+        "success_after_failures [slow_compromise]": 35,
+        "success_after_failures [spray_compromise]": 2
+      },
+      "campaigns_fully_missed_by_fixed_bins": {
+        "benign_vpn": 24,
+        "slow_bruteforce": 11,
+        "slow_compromise": 35,
+        "spray_compromise": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+``` Auto-converted by pySigma (sigma/convert.py) -- regenerate, do not hand-edit. ```
+``` Prepend: index=linux sourcetype=linux_secure  (the Sigma logsource has no Splunk mapping here). ```
+``` CAVEAT: pySigma's Splunk 'stats' method uses FIXED bins (bin _time span=...), not rolling windows. ```
+``` See detection/fixed_bin_check.py for what that costs on the test data. ```
+
+``` SSH Low-and-Slow Brute-Force ```
+EventType="Failed password"
+
+| bin _time span=60m
+| stats count as event_count by _time src_ip user
+
+| search event_count >= 10
+
+``` SSH Password Spraying ```
+EventType="Failed password"
+
+| bin _time span=10m
+| stats dc(user) as value_count values(user) as user by _time src_ip
+
+| search value_count >= 10
+
+``` SSH Brute-Force Login Attempts ```
+EventType="Failed password"
+
+| bin _time span=5m
+| stats count as event_count by _time src_ip user
+
+| search event_count >= 5
+
+``` SSH Successful Login After Failures From External Source ```
+| multisearch
+[ search EventType="Failed password"
+
+| bin _time span=60m
+| stats count as event_count values(user) as user by _time src_ip
+
+| search event_count >= 3 | eval event_type="ssh_three_failures_60m" ]
+[ search EventType="Accepted password" NOT (src_ip="10.0.0.0/8" OR src_ip="172.16.0.0/12" OR src_ip="192.168.0.0/16") | eval event_type="ssh_accepted_password_external" ]
+
+| bin _time span=60m
+| stats dc(event_type) as event_type_count values(user) as user earliest(eval(if(event_type="ssh_three_failures_60m",_time,null()))) as first_ssh_three_failures_60m earliest(eval(if(event_type="ssh_accepted_password_external",_time,null()))) as first_ssh_accepted_password_external by _time src_ip
+
+| search event_type_count >= 2
+| where first_ssh_three_failures_60m < first_ssh_accepted_password_external

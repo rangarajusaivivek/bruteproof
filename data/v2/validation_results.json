@@ -1,0 +1,280 @@
+{
+  "dataset": "data/v2",
+  "profile": "v2",
+  "seed": 42,
+  "total_events": 269,
+  "rules": [
+    "ssh_brute_force",
+    "password_spraying",
+    "long_window_brute_force",
+    "success_after_failures"
+  ],
+  "tuning": {
+    "spray_allowlist": [],
+    "page_internal_sources": true
+  },
+  "summary": {
+    "TP": 5,
+    "FP": 3,
+    "FN": 0,
+    "TN": 1,
+    "attack_events": 150,
+    "attack_events_covered": 114
+  },
+  "campaigns": {
+    "benign": {
+      "kind": "benign",
+      "events": 46,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 46,
+      "outcome": "TN"
+    },
+    "benign_vpn": {
+      "kind": "benign",
+      "events": 24,
+      "rules_fired": [
+        "password_spraying"
+      ],
+      "first_alert": "2026-12-03T09:05:03+00:00",
+      "latency_s": 303.0,
+      "latency": "5m03s",
+      "events_covered": 6,
+      "events_before_alert": 18,
+      "outcome": "FP"
+    },
+    "benign_automation": {
+      "kind": "benign",
+      "events": 45,
+      "rules_fired": [
+        "long_window_brute_force",
+        "ssh_brute_force"
+      ],
+      "first_alert": "2026-12-03T10:33:55+00:00",
+      "latency_s": 235.0,
+      "latency": "3m55s",
+      "events_covered": 41,
+      "events_before_alert": 4,
+      "outcome": "FP"
+    },
+    "bruteforce": {
+      "kind": "attack",
+      "events": 87,
+      "rules_fired": [
+        "long_window_brute_force",
+        "ssh_brute_force"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "latency_s": 34.0,
+      "latency": "34s",
+      "events_covered": 83,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    },
+    "spray": {
+      "kind": "attack",
+      "events": 30,
+      "rules_fired": [
+        "password_spraying"
+      ],
+      "first_alert": "2026-12-03T15:35:02+00:00",
+      "latency_s": 302.0,
+      "latency": "5m02s",
+      "events_covered": 20,
+      "events_before_alert": 10,
+      "outcome": "TP"
+    },
+    "slow_bruteforce": {
+      "kind": "attack",
+      "events": 16,
+      "rules_fired": [
+        "long_window_brute_force"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "latency_s": 1504.0,
+      "latency": "25m04s",
+      "events_covered": 7,
+      "events_before_alert": 9,
+      "outcome": "TP"
+    },
+    "spray_compromise": {
+      "kind": "attack",
+      "events": 12,
+      "rules_fired": [
+        "password_spraying",
+        "success_after_failures"
+      ],
+      "first_alert": "2026-12-03T17:14:27+00:00",
+      "latency_s": 267.0,
+      "latency": "4m27s",
+      "events_covered": 3,
+      "events_before_alert": 9,
+      "outcome": "TP"
+    },
+    "benign_remote": {
+      "kind": "benign",
+      "events": 4,
+      "rules_fired": [
+        "success_after_failures"
+      ],
+      "first_alert": "2026-12-03T19:20:22+00:00",
+      "latency_s": 22.0,
+      "latency": "22s",
+      "events_covered": 1,
+      "events_before_alert": 3,
+      "outcome": "FP"
+    },
+    "slow_compromise": {
+      "kind": "attack",
+      "events": 5,
+      "rules_fired": [
+        "success_after_failures"
+      ],
+      "first_alert": "2026-12-03T20:46:27+00:00",
+      "latency_s": 2787.0,
+      "latency": "46m27s",
+      "events_covered": 1,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    }
+  },
+  "alerts": [
+    {
+      "rule": "password_spraying",
+      "key": [
+        "10.8.0.1"
+      ],
+      "first_alert": "2026-12-03T09:05:03+00:00",
+      "hits": 3,
+      "severity": "high",
+      "campaign": "benign_vpn",
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "ssh_brute_force",
+      "key": [
+        "10.0.5.20",
+        "svc_report"
+      ],
+      "first_alert": "2026-12-03T10:33:55+00:00",
+      "hits": 41,
+      "severity": "high",
+      "campaign": "benign_automation",
+      "detail": ">= 5 failures for svc_report in 5m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "10.0.5.20",
+        "svc_report"
+      ],
+      "first_alert": "2026-12-03T10:38:50+00:00",
+      "hits": 36,
+      "severity": "medium",
+      "campaign": "benign_automation",
+      "detail": ">= 10 failures for svc_report in 60m"
+    },
+    {
+      "rule": "ssh_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "hits": 83,
+      "severity": "high",
+      "campaign": "bruteforce",
+      "detail": ">= 5 failures for root in 5m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:03:11+00:00",
+      "hits": 78,
+      "severity": "medium",
+      "campaign": "bruteforce",
+      "detail": ">= 10 failures for root in 60m"
+    },
+    {
+      "rule": "password_spraying",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:35:02+00:00",
+      "hits": 20,
+      "severity": "high",
+      "campaign": "spray",
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "192.0.2.77",
+        "oracle"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "hits": 7,
+      "severity": "medium",
+      "campaign": "slow_bruteforce",
+      "detail": ">= 10 failures for oracle in 60m"
+    },
+    {
+      "rule": "password_spraying",
+      "key": [
+        "198.51.100.77"
+      ],
+      "first_alert": "2026-12-03T17:14:27+00:00",
+      "hits": 2,
+      "severity": "high",
+      "campaign": "spray_compromise",
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "198.51.100.77",
+        "sales"
+      ],
+      "first_alert": "2026-12-03T17:15:29+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "spray_compromise",
+      "detail": "login as sales after 11 failures from this IP in 60m"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "203.0.113.200",
+        "henry"
+      ],
+      "first_alert": "2026-12-03T19:20:22+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "benign_remote",
+      "detail": "login as henry after 3 failures from this IP in 60m"
+    },
+    {
+      "rule": "success_after_failures",
+      "key": [
+        "192.0.2.150",
+        "deploy"
+      ],
+      "first_alert": "2026-12-03T20:46:27+00:00",
+      "hits": 1,
+      "severity": "critical",
+      "campaign": "slow_compromise",
+      "detail": "login as deploy after 4 failures from this IP in 60m"
+    }
+  ],
+  "low_severity_tickets": 0,
+  "benign_margins": {
+    "rule1_max_failures_per_account_5m": 6,
+    "rule2_max_distinct_accounts_per_ip_10m": 12,
+    "rule3_max_failures_per_account_60m": 45,
+    "rule4_max_failures_before_external_success_60m": 3
+  }
+}

@@ -1,0 +1,27 @@
+title: SSH Low-and-Slow Brute-Force
+id: fb48f3cf-edc2-475c-bef8-c48a85850f54
+name: ssh_long_window_brute_force
+status: experimental
+description: |
+  Tier 2. Ten or more failed SSH passwords for the same account from the same
+  source within 60 minutes. Closes the gap the tier-1 rule leaves to attackers
+  who pace themselves under 5-in-5 (measured: 192.0.2.77 vs oracle, missed by
+  tier 1, caught here at the 10th failure). Benign peak in the base data: 3.
+author: Sai Vivek Rangaraju
+date: 2026-12-03
+correlation:
+  type: event_count
+  rules:
+    - ssh_failed_password
+  group-by:
+    - src_ip
+    - user
+  timespan: 60m
+  condition:
+    gte: 10
+falsepositives:
+  - 'Same as ssh_brute_force: automation with stale credentials. Route internal sources to tickets.'
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110.001

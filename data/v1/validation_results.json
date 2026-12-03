@@ -1,0 +1,131 @@
+{
+  "dataset": "data/v1",
+  "profile": "v1",
+  "seed": 42,
+  "total_events": 179,
+  "rules": [
+    "ssh_brute_force",
+    "password_spraying",
+    "long_window_brute_force",
+    "success_after_failures"
+  ],
+  "tuning": {
+    "spray_allowlist": [],
+    "page_internal_sources": true
+  },
+  "summary": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 0,
+    "TN": 1,
+    "attack_events": 133,
+    "attack_events_covered": 110
+  },
+  "campaigns": {
+    "benign": {
+      "kind": "benign",
+      "events": 46,
+      "rules_fired": [],
+      "first_alert": null,
+      "events_covered": 0,
+      "events_before_alert": 46,
+      "outcome": "TN"
+    },
+    "bruteforce": {
+      "kind": "attack",
+      "events": 87,
+      "rules_fired": [
+        "long_window_brute_force",
+        "ssh_brute_force"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "latency_s": 34.0,
+      "latency": "34s",
+      "events_covered": 83,
+      "events_before_alert": 4,
+      "outcome": "TP"
+    },
+    "spray": {
+      "kind": "attack",
+      "events": 30,
+      "rules_fired": [
+        "password_spraying"
+      ],
+      "first_alert": "2026-12-03T15:35:02+00:00",
+      "latency_s": 302.0,
+      "latency": "5m02s",
+      "events_covered": 20,
+      "events_before_alert": 10,
+      "outcome": "TP"
+    },
+    "slow_bruteforce": {
+      "kind": "attack",
+      "events": 16,
+      "rules_fired": [
+        "long_window_brute_force"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "latency_s": 1504.0,
+      "latency": "25m04s",
+      "events_covered": 7,
+      "events_before_alert": 9,
+      "outcome": "TP"
+    }
+  },
+  "alerts": [
+    {
+      "rule": "ssh_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:02:34+00:00",
+      "hits": 83,
+      "severity": "high",
+      "campaign": "bruteforce",
+      "detail": ">= 5 failures for root in 5m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "203.0.113.45",
+        "root"
+      ],
+      "first_alert": "2026-12-03T14:03:11+00:00",
+      "hits": 78,
+      "severity": "medium",
+      "campaign": "bruteforce",
+      "detail": ">= 10 failures for root in 60m"
+    },
+    {
+      "rule": "password_spraying",
+      "key": [
+        "198.51.100.23"
+      ],
+      "first_alert": "2026-12-03T15:35:02+00:00",
+      "hits": 20,
+      "severity": "high",
+      "campaign": "spray",
+      "detail": ">= 10 distinct failed accounts in 10m"
+    },
+    {
+      "rule": "long_window_brute_force",
+      "key": [
+        "192.0.2.77",
+        "oracle"
+      ],
+      "first_alert": "2026-12-03T16:25:04+00:00",
+      "hits": 7,
+      "severity": "medium",
+      "campaign": "slow_bruteforce",
+      "detail": ">= 10 failures for oracle in 60m"
+    }
+  ],
+  "low_severity_tickets": 0,
+  "benign_margins": {
+    "rule1_max_failures_per_account_5m": 3,
+    "rule2_max_distinct_accounts_per_ip_10m": 1,
+    "rule3_max_failures_per_account_60m": 3,
+    "rule4_max_failures_before_external_success_60m": 0
+  }
+}

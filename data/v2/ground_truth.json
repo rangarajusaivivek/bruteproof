@@ -1,0 +1,144 @@
+{
+  "profile": "v2",
+  "seed": 42,
+  "total_events": 269,
+  "host": "srv-app01",
+  "campaigns": {
+    "benign": {
+      "kind": "benign",
+      "mitre": null,
+      "description": "Workday logins, typo bursts <=3, misspelled usernames, service accounts",
+      "events": 46,
+      "failed": 12,
+      "accepted": 34,
+      "src_ips": [
+        "10.0.1.11",
+        "10.0.1.12",
+        "10.0.1.13",
+        "10.0.1.14",
+        "10.0.1.15",
+        "10.0.1.16",
+        "10.0.1.17",
+        "10.0.1.18",
+        "10.0.5.10",
+        "10.0.5.11",
+        "10.0.5.12"
+      ],
+      "distinct_users": 13,
+      "start": "2026-12-03T03:15:00+00:00",
+      "end": "2026-12-03T18:00:02+00:00"
+    },
+    "benign_vpn": {
+      "kind": "benign",
+      "mitre": null,
+      "description": "Shared VPN egress, 12 users fail once on password-expiry morning",
+      "events": 24,
+      "failed": 12,
+      "accepted": 12,
+      "src_ips": [
+        "10.8.0.1"
+      ],
+      "distinct_users": 12,
+      "start": "2026-12-03T09:00:00+00:00",
+      "end": "2026-12-03T09:06:32+00:00"
+    },
+    "benign_automation": {
+      "kind": "benign",
+      "mitre": null,
+      "description": "Internal job retrying a rotated credential every 60 s",
+      "events": 45,
+      "failed": 45,
+      "accepted": 0,
+      "src_ips": [
+        "10.0.5.20"
+      ],
+      "distinct_users": 1,
+      "start": "2026-12-03T10:30:00+00:00",
+      "end": "2026-12-03T11:13:49+00:00"
+    },
+    "bruteforce": {
+      "kind": "attack",
+      "mitre": "T1110.001",
+      "description": "Classic brute-force: one IP, one account, fast",
+      "events": 87,
+      "failed": 87,
+      "accepted": 0,
+      "src_ips": [
+        "203.0.113.45"
+      ],
+      "distinct_users": 1,
+      "start": "2026-12-03T14:02:00+00:00",
+      "end": "2026-12-03T14:13:26+00:00"
+    },
+    "spray": {
+      "kind": "attack",
+      "mitre": "T1110.003",
+      "description": "Password spray: one IP, 24 accounts, 1-2 attempts each",
+      "events": 30,
+      "failed": 30,
+      "accepted": 0,
+      "src_ips": [
+        "198.51.100.23"
+      ],
+      "distinct_users": 24,
+      "start": "2026-12-03T15:30:00+00:00",
+      "end": "2026-12-03T15:44:36+00:00"
+    },
+    "slow_bruteforce": {
+      "kind": "attack",
+      "mitre": "T1110.001",
+      "description": "Low-and-slow: bursts of 4, never 5-in-5 (control expected to evade tier 1)",
+      "events": 16,
+      "failed": 16,
+      "accepted": 0,
+      "src_ips": [
+        "192.0.2.77"
+      ],
+      "distinct_users": 1,
+      "start": "2026-12-03T16:00:00+00:00",
+      "end": "2026-12-03T16:41:14+00:00"
+    },
+    "spray_compromise": {
+      "kind": "attack",
+      "mitre": "T1110.003",
+      "description": "Spray that lands a password on the last attempt",
+      "events": 12,
+      "failed": 11,
+      "accepted": 1,
+      "src_ips": [
+        "198.51.100.77"
+      ],
+      "distinct_users": 12,
+      "start": "2026-12-03T17:10:00+00:00",
+      "end": "2026-12-03T17:15:29+00:00"
+    },
+    "benign_remote": {
+      "kind": "benign",
+      "mitre": null,
+      "description": "Employee on home IP, 3 typos then success",
+      "events": 4,
+      "failed": 3,
+      "accepted": 1,
+      "src_ips": [
+        "203.0.113.200"
+      ],
+      "distinct_users": 1,
+      "start": "2026-12-03T19:20:00+00:00",
+      "end": "2026-12-03T19:20:22+00:00"
+    },
+    "slow_compromise": {
+      "kind": "attack",
+      "mitre": "T1110.001",
+      "description": "4 failures ~12 min apart, then a successful login",
+      "events": 5,
+      "failed": 4,
+      "accepted": 1,
+      "src_ips": [
+        "192.0.2.150"
+      ],
+      "distinct_users": 1,
+      "start": "2026-12-03T20:00:00+00:00",
+      "end": "2026-12-03T20:46:27+00:00"
+    }
+  }
+}

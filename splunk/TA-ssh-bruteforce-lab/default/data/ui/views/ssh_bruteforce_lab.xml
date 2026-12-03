@@ -1,0 +1,57 @@
+<form version="1.1" theme="dark">
+<label>SSH Brute-Force Detection Lab</label>
+<description>Rolling-window detections (T1110.001 / T1110.003) on the synthetic auth.log. Times are shown in your Splunk user time zone; the data is UTC.</description>
+<fieldset submitButton="false"><input type="time" token="tp"><label>Time range</label><default><earliest>0</earliest><latest></latest></default></input></fieldset>
+<row><panel><table><title>Detections fired (all four rules)</title><search><query>`ssh_auth` EventType="Failed password"
+| sort 0 _time
+| streamstats time_window=5m count AS failures_5m BY src_ip, user
+| where failures_5m &gt;= 5
+| stats min(_time) AS first_alert, count AS hits, max(failures_5m) AS peak BY src_ip, user
+| eval rule="ssh_brute_force", severity=if(cidrmatch("10.0.0.0/8",src_ip) OR cidrmatch("172.16.0.0/12",src_ip) OR cidrmatch("192.168.0.0/16",src_ip), "low", "high"),
+       detail=peak." failures for ".user." in 5m"
+| `ssh_alert_fields`
+| append [ search `ssh_auth` EventType="Failed password"
+| sort 0 _time
+| streamstats time_window=10m dc(user) AS distinct_users_10m BY src_ip
+| where distinct_users_10m &gt;= 10
+| lookup known_egress src_ip OUTPUT egress_note
+| where isnull(egress_note)
+| stats min(_time) AS first_alert, count AS hits, max(distinct_users_10m) AS peak BY src_ip
+| eval rule="password_spraying", user="*", severity=if(cidrmatch("10.0.0.0/8",src_ip) OR cidrmatch("172.16.0.0/12",src_ip) OR cidrmatch("192.168.0.0/16",src_ip), "low", "high"),
+       detail=peak." distinct failed accounts in 10m"
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` EventType="Failed password"
+| sort 0 _time
+| streamstats time_window=60m count AS failures_60m BY src_ip, user
+| where failures_60m &gt;= 10
+| stats min(_time) AS first_alert, count AS hits, max(failures_60m) AS peak BY src_ip, user
+| eval rule="long_window_brute_force", severity=if(cidrmatch("10.0.0.0/8",src_ip) OR cidrmatch("172.16.0.0/12",src_ip) OR cidrmatch("192.168.0.0/16",src_ip), "low", "medium"),
+       detail=peak." failures for ".user." in 60m"
+| `ssh_alert_fields` ]
+| append [ search `ssh_auth` (EventType="Failed password" OR EventType="Accepted password")
+| sort 0 _time
+| eval is_fail=if(EventType="Failed password", 1, 0)
+| streamstats time_window=60m sum(is_fail) AS failures_60m BY src_ip
+| where EventType="Accepted password" AND failures_60m &gt;= 3 AND NOT (cidrmatch("10.0.0.0/8",src_ip) OR cidrmatch("172.16.0.0/12",src_ip) OR cidrmatch("192.168.0.0/16",src_ip))
+| stats min(_time) AS first_alert, count AS hits, max(failures_60m) AS peak BY src_ip, user
+| eval rule="success_after_failures", severity="critical",
+       detail="login as ".user." after ".peak." failures from this source in 60m"
+| `ssh_alert_fields` ]
+| sort 0 first_alert_epoch</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="count">15</option><format type="color" field="severity"><colorPalette type="map">{"critical":#B42318,"high":#D9480F,"medium":#B7791F,"low":#5F6B7A}</colorPalette></format></table></panel></row>
+<row><panel><chart><title>Failed vs successful logins over time</title><search><query>`ssh_auth`
+| timechart span=5m count(eval(action="failure")) AS failed_logins count(eval(action="success")) AS successful_logins</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option><option name="charting.legend.placement">bottom</option></chart></panel></row>
+<row><panel><table><title>Top source IPs by failed logins</title><search><query>`ssh_auth` action=failure
+| stats count AS failures, dc(user) AS distinct_accounts, min(_time) AS first_seen, max(_time) AS last_seen BY src_ip, src_scope
+| eval first_seen=strftime(first_seen,"%H:%M:%S"), last_seen=strftime(last_seen,"%H:%M:%S")
+| sort - failures | head 10</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="count">15</option></table></panel><panel><table><title>Top targeted accounts by failed logins</title><search><query>`ssh_auth` action=failure
+| stats count AS failures, dc(src_ip) AS distinct_sources, values(invalid_user) AS invalid BY user
+| eval account_exists=if(isnull(invalid),"yes","no") | fields - invalid
+| sort - failures | head 10</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="count">15</option></table></panel></row>
+<row><panel><table><title>Hunting: sources failing below the tier-1 rate</title><search><query>`ssh_auth` action=failure
+| stats count AS failures, dc(user) AS accounts, min(_time) AS first, max(_time) AS last BY src_ip, src_scope
+| where failures &gt;= 3
+| eval span_min=round((last-first)/60,1), rate_per_5m=round(failures/max(span_min/5,1),1)
+| where rate_per_5m &lt; 5 AND accounts &lt; 10
+| eval first=strftime(first,"%H:%M:%S"), last=strftime(last,"%H:%M:%S")
+| sort - failures</query><earliest>$tp.earliest$</earliest><latest>$tp.latest$</latest></search><option name="count">15</option></table></panel></row>
+</form>
