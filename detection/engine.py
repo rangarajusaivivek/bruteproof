@@ -35,8 +35,11 @@ from pathlib import Path
 
 LINE = re.compile(
     r"^(?P<ts>\S+) (?P<host>\S+) sshd\[\d+\]: "
-    r"(?P<result>Failed|Accepted) password for (?P<invalid>invalid user )?(?P<user>\S+) "
-    r"from (?P<src_ip>\S+) port \d+"
+    # The username is attacker-controlled and may contain spaces or a fake " from <ip> port <n>".
+    # Greedy (.*) plus an end anchor binds src_ip to the LAST "from ... port ..." -- the one sshd
+    # writes itself -- so a crafted username can't redirect the event to another address.
+    r"(?P<result>Failed|Accepted) password for (?P<invalid>invalid user )?(?P<user>.*) "
+    r"from (?P<src_ip>\S+) port \d+(?: ssh2)?\s*$"
 )
 DOC_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 BLOCKLIST_FILE = Path(__file__).with_name("username_blocklist.txt")
@@ -124,7 +127,11 @@ def parse(path) -> list[LogEvent]:
 
 
 def is_external(ip: str) -> bool:
-    a = ipaddress.ip_address(ip)
+    try:
+        a = ipaddress.ip_address(ip)
+    except ValueError:
+        return True   # a hostname (sshd/PAM log the reverse-DNS name when UseDNS is on): remote
+
     # RFC 5737 documentation ranges stand in for the internet in this project
     # (Python's ipaddress marks them private, so check them first).
     if any(a in n for n in DOC_NETS):

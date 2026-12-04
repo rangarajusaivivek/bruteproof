@@ -110,6 +110,43 @@ scenarios, not to attack designs the generator doesn't have.
   about 5 extra minutes of latency. Above 12 accounts the spray is never caught, because it only
   targets 12. A spray threshold has to scale with how many accounts an attacker can see.
 
+### On real attacks: Loghub server logs (`benchmark/real_data.py`)
+
+Two public, real-world logs from [Loghub](https://github.com/logpai/loghub), fetched by
+`tools/fetch_real_data.sh` and not redistributed here. No ground truth: a source that never
+logs in counts as an attacker, a source that does counts as legitimate.
+
+| | OpenSSH lab server (2015, ~4 h) | Linux server (2005, 6 weeks) |
+|---|---|---|
+| Failures / attacker sources | 528 / 23 | 489 / 47 |
+| Shape | one source made 54% of attempts; 11 of 23 sources made fewer than 5 | median 10 attempts per source |
+| Attacker sources flagged: v1 → v3 | **11 → 17** (median time to flag 22 s → 11 s) | 39 → 39 |
+| Attempts blocked: fail2ban default / this project / +strike-3 | 83% / 88% / 92% | 53% / 55% / 70% |
+| Legitimate logins denied | 0 of 1 | n/a (none in the log) |
+| Shipped username list covers | 64% of invalid-user attempts | n/a: this log format omits the name |
+
+What real data taught that synthetic data couldn't:
+- **The gain from v3 depends on what the log records.** On the 2015 server the dictionary rule
+  catches 6 sources the count rules can't see. The 2005 server's PAM format doesn't log the
+  attempted name for non-existent accounts, so tier 3 adds nothing there.
+- **The seed username list is only 64% of the way there.** Learning from the first half of the
+  2015 log and testing on the second raises coverage to 67% (`tools/build_blocklist.py --holdout`).
+  It needs days of collection, which is what the honeypot kit is for.
+- **Parsers meet real formats.** The real logs required: `message repeated N times` expansion
+  (it hid 8 failures); legacy `sshd(pam_unix)` lines; hostnames instead of IPs; and a real
+  attacker's username with a leading space. That last one led to a fix for **log injection**:
+  a crafted username containing `from 10.0.0.5 port 1` could have redirected a naive parser to
+  an internal, never-blocked IP. Usernames are now bound to the address sshd appends (tested).
+
+### Your own real data: reject-all honeypot kit (`deploy/honeypot/`, `docs/honeypot.md`)
+
+A setup script and a collector for a one-week Cowrie honeypot on a small cloud VM.
+Testing Cowrie 3.1.10 locally showed its default config accepts almost any password, so bots
+stop guessing after one or two tries. The kit ships a reject-all config instead: every attempt
+fails, campaigns run their full course, and nobody reaches the fake shell. `sshwatch.py` and
+`benchmark/real_data.py` read Cowrie's JSON directly. Verified end to end against a live
+local Cowrie.
+
 ### Earlier findings that still hold
 
 - **Rolling windows, not buckets.** Fixed clock-aligned bins (the v1 SPL and pySigma's
@@ -147,14 +184,14 @@ python3 -m pytest -q tests
 Python 3.11+, standard library only for the engine, `sshwatch` and benchmarks.
 pytest, pySigma and matplotlib for tests, conversion and charts.
 CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
-`data/CHECKSUMS.sha256`. It then runs 35 tests, including the v3 regression gate
+`data/CHECKSUMS.sha256`. It then runs 40 tests, including the v3 regression gate
 (no missed attacks, only the documented FP), converts all Sigma rules, and builds the Splunk app.
 
 ## Honest boundaries
 
-- **Synthetic data.** Every scenario was designed by the same person who wrote the rules.
-  The 200-seed runs show stability, not generalisation. The single most valuable next step
-  is real data (see the roadmap).
+- **Mostly synthetic data.** Every v1–v3 scenario was designed by the same person who wrote the
+  rules, so the 200-seed runs show stability, not generalisation. The real-log results are small
+  (two 2,000-line public logs) and have no ground truth, and a honeypot can't measure false positives.
 - **Not yet run inside Splunk.** `LAB.md` plus `tools/check_splunk_export.py` turn that run into
   a pass/fail diff. The `distributed_spray` SPL is a scheduled-search approximation of the
   engine's grace logic. Emulated on all three datasets, it fires 34 s from the engine on v3,
@@ -177,9 +214,8 @@ CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
 
 ## Roadmap (not built yet)
 
-1. **Real data.** Run a Cowrie SSH honeypot on a small cloud VM for a week, plus your own
-   lab's real auth.log, and score the rules on attacks nobody designed. Measure the dictionary
-   rule's hit rate against live botnets.
+1. **A week of your own real data.** The kit is ready (`docs/honeypot.md`). Run it, then score
+   with `collect.sh`. Public real logs are a start, but they are short (2,000 lines each).
 2. **Enrichment.** ASN / hosting-provider and Tor-exit context on external sources; the
    residential-proxy problem makes per-IP reputation weak, but ASN diversity is a signal.
 3. **Identity-provider logs.** Map Entra ID / Okta sign-ins onto the same event model. Most real
@@ -195,19 +231,20 @@ CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
 
 ```
 detection/engine.py            streaming detector (8 rules, episodes, context)
-detection/parsers.py           sshd (RFC 3339 / classic syslog / journald) + Windows 4625/4624
+detection/parsers.py           sshd (RFC 3339 / syslog incl. repeats / journald / legacy PAM), Windows 4625/4624, Cowrie JSON
 detection/incidents.py         alert -> incident correlation
 detection/username_blocklist.txt  attacker-dictionary seed list
 detection/fixed_bin_check.py   fixed bins vs rolling windows, 60-offset sweep
 generator/generate_auth_log.py seeded datasets v1/v2/v3, ground truth, known_sources, --windows
 validate_rules.py              score any rule set against ground truth
-benchmark/                     ablation, response simulation vs fail2ban, 200-seed robustness, charts
+benchmark/                     ablation, response simulation vs fail2ban, 200-seed robustness, real logs, charts
+deploy/honeypot/               reject-all Cowrie setup.sh, cowrie.cfg, collect.sh
 sshwatch.py                    live detector + dry-run-by-default blocking hook
 sigma/                         16 rules (Linux + Windows), convert.py -> splunk/sigma_converted.spl
 splunk/                        build_app.py -> detections.spl, app (.tgz), dashboard, lookups
-tools/                         replay.py (live demo), check_splunk_export.py (lab pass/fail)
-docs/                          deploy.md, windows.md, charts
-tests/                         35 tests incl. v3 regression gate
+tools/                         replay.py, check_splunk_export.py, build_blocklist.py, fetch_real_data.sh
+docs/                          deploy.md, windows.md, honeypot.md, charts
+tests/                         40 tests incl. v3 regression gate and log-injection cases
 LAB.md                         Splunk lab, step by step
 ```
 
@@ -218,4 +255,6 @@ LAB.md                         Splunk lab, step by step
 - [Singh et al., "Where The Wild Things Are: Brute-Force SSH Attacks In The Wild And How To Stop Them", NSDI 2024](https://www.usenix.org/system/files/nsdi24-singh-sachin.pdf)
 - [Cisco Talos: large-scale brute-force activity targeting VPNs and SSH (2024)](https://blog.talosintelligence.com/large-scale-brute-force-activity-targeting-vpns-ssh-services-with-commonly-used-login-credentials/)
 - [Microsoft: Chinese threat actors use CovertNetwork-1658 for password spray attacks](https://www.microsoft.com/en-us/security/blog/?p=136262)
+- [Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics (Zhu et al., ISSRE 2023)](https://github.com/logpai/loghub)
+- [Cowrie SSH/Telnet honeypot](https://github.com/cowrie/cowrie)
 - [Microsoft: Midnight Blizzard guidance for responders](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/)

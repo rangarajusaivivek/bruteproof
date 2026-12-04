@@ -34,5 +34,9 @@ jobs:
         run: python splunk/build_app.py
       - name: Ablation + incidents
         run: python benchmark/ablation.py data/v3
+      - name: Real logs (Loghub, fetched at run time, not redistributed)
+        run: |
+          bash tools/fetch_real_data.sh
+          python benchmark/real_data.py data/real/loghub_openssh_2k.log:2015 data/real/loghub_linux_2k.log:2005
       - name: Response benchmark (20 seeds, smoke)
         run: python benchmark/robustness.py --seeds 20 --sweep-seeds 5 > /dev/null

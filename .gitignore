@@ -1,3 +1,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+data/real/*.log
+data/real/LOGHUB_LICENSE
+data/honeypot/

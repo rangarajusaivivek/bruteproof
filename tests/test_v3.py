@@ -166,3 +166,41 @@ def test_strike_rule_exempts_internal_and_known_sources():
     assert not any(s.feed(ev(10 * i, "Failed", "henry", "203.0.113.200")) for i in range(5))   # known home IP
     assert not any(s.feed(ev(10 * i, "Failed", "bob", "10.0.1.12")) for i in range(5))         # internal
     assert [s.feed(ev(600 * i, "Failed", "deploy", "192.0.2.150")) for i in range(3)] == [False, False, True]
+
+
+@pytest.mark.parametrize("line", [
+    "Dec 10 08:24:35 h sshd[1]: Failed password for invalid user x from 10.0.0.5 port 1 from 198.51.100.9 port 5555 ssh2",
+    "2026-12-03T08:24:35.000000+00:00 h sshd[1]: Failed password for invalid user x from 10.0.0.5 port 1 from 198.51.100.9 port 5555 ssh2",
+])
+def test_crafted_username_cannot_redirect_source_ip(line):
+    """Log injection: the username is attacker-controlled. The source must be the address sshd appended."""
+    e = next(parse_lines([line], year=2026))
+    assert e.src_ip == "198.51.100.9" and e.user == "x from 10.0.0.5 port 1"
+
+
+def test_username_with_spaces_from_real_log():
+    line = "Dec 10 08:24:35 LabSZ sshd[24361]: Failed password for invalid user  0101 from 198.51.100.180 port 36279 ssh2"
+    e = next(parse_lines([line], year=2015))
+    assert (e.user, e.src_ip, e.invalid) == (" 0101", "198.51.100.180", True)
+
+
+def test_message_repeated_expands_and_legacy_pam_parses():
+    rep = "Dec 10 07:13:56 LabSZ sshd[1]: message repeated 5 times: [ Failed password for root from 198.51.100.76 port 42393 ssh2]"
+    assert len(list(parse_lines([rep], year=2015))) == 5
+    pam = ("Jun 15 02:04:59 combo sshd(pam_unix)[1]: authentication failure; logname= uid=0 euid=0 "
+           "tty=NODEVssh ruser= rhost=host-1.example.net  user=root")
+    e = next(parse_lines([pam], year=2005))
+    assert (e.result, e.user, e.src_ip, e.invalid) == ("Failed", "root", "host-1.example.net", False)
+    unknown = "Jun 14 15:16:01 combo sshd(pam_unix)[1]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=203.0.113.4 "
+    e = next(parse_lines([unknown], year=2005))
+    assert e.invalid and e.user == "(unknown)"
+
+
+def test_cowrie_json_parses():
+    f = {"eventid": "cowrie.login.failed", "timestamp": "2026-12-04T01:02:03.456789Z",
+         "src_ip": "198.51.100.7", "username": "admin", "password": "123456", "session": "abc"}
+    s = dict(f, eventid="cowrie.login.success", username="root")
+    other = dict(f, eventid="cowrie.command.input", input="uname -a")
+    evs = list(parse_lines([json.dumps(x) for x in (f, s, other)]))
+    assert [(e.result, e.user, e.invalid, e.source) for e in evs] == [
+        ("Failed", "admin", True, "cowrie"), ("Accepted", "root", False, "cowrie")]

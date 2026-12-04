@@ -1,0 +1,229 @@
+[
+  {
+    "file": "loghub_openssh_2k.log",
+    "mode": "server",
+    "events": 529,
+    "failures": 528,
+    "span": [
+      "2015-12-10T06:55:48+00:00",
+      "2015-12-10T11:04:45+00:00"
+    ],
+    "attacker_sources": 23,
+    "legit_sources": 1,
+    "legit_sources_with_failures": 0,
+    "attempts_per_attacker_source": {
+      "median": 5,
+      "max": 286,
+      "sources_under_5_attempts": 11,
+      "share_of_attempts_from_top_source": 0.542
+    },
+    "detection": {
+      "v1 (2 rules)": {
+        "attacker_sources_flagged": 11,
+        "attacker_attempts_from_flagged_sources_pct": 95.3,
+        "median_seconds_to_flag_source": 22.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "ssh_brute_force": 11,
+          "password_spraying": 4
+        }
+      },
+      "v2 (4 rules)": {
+        "attacker_sources_flagged": 11,
+        "attacker_attempts_from_flagged_sources_pct": 95.3,
+        "median_seconds_to_flag_source": 22.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "ssh_brute_force": 11,
+          "long_window_brute_force": 5,
+          "password_spraying": 4
+        }
+      },
+      "v3 (8 rules)": {
+        "attacker_sources_flagged": 17,
+        "attacker_attempts_from_flagged_sources_pct": 98.3,
+        "median_seconds_to_flag_source": 11.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "attacker_username": 13,
+          "ssh_brute_force": 11,
+          "long_window_brute_force": 5,
+          "password_spraying": 4
+        }
+      }
+    },
+    "response": {
+      "fail2ban_default": {
+        "attack_attempts_blocked_pct": 83.1,
+        "attack_attempts_reaching_sshd": 89,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 1
+      },
+      "fail2ban_strict": {
+        "attack_attempts_blocked_pct": 89.0,
+        "attack_attempts_reaching_sshd": 58,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 1
+      },
+      "this_project": {
+        "attack_attempts_blocked_pct": 88.4,
+        "attack_attempts_reaching_sshd": 61,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 1
+      },
+      "this_project+strike3": {
+        "attack_attempts_blocked_pct": 91.7,
+        "attack_attempts_reaching_sshd": 44,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 1
+      }
+    },
+    "dictionary_rule": {
+      "invalid_user_attempts": 135,
+      "with_username_logged": 135,
+      "on_shipped_list_pct": 63.7,
+      "attacker_sources_that_tried_a_listed_name": 12,
+      "top_unlisted_names": [
+        [
+          "inspur",
+          3
+        ],
+        [
+          "1234",
+          3
+        ],
+        [
+          "matlab",
+          3
+        ],
+        [
+          "123",
+          2
+        ],
+        [
+          "anonymous",
+          2
+        ],
+        [
+          "cisco",
+          2
+        ],
+        [
+          "magnos",
+          2
+        ],
+        [
+          "test9",
+          1
+        ],
+        [
+          "chen",
+          1
+        ],
+        [
+          "pgadmin",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "file": "loghub_linux_2k.log",
+    "mode": "server",
+    "events": 489,
+    "failures": 489,
+    "span": [
+      "2005-06-14T15:16:01+00:00",
+      "2005-07-26T07:04:12+00:00"
+    ],
+    "attacker_sources": 47,
+    "legit_sources": 0,
+    "legit_sources_with_failures": 0,
+    "attempts_per_attacker_source": {
+      "median": 10,
+      "max": 80,
+      "sources_under_5_attempts": 7,
+      "share_of_attempts_from_top_source": 0.164
+    },
+    "detection": {
+      "v1 (2 rules)": {
+        "attacker_sources_flagged": 39,
+        "attacker_attempts_from_flagged_sources_pct": 95.3,
+        "median_seconds_to_flag_source": 2.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "ssh_brute_force": 41
+        }
+      },
+      "v2 (4 rules)": {
+        "attacker_sources_flagged": 39,
+        "attacker_attempts_from_flagged_sources_pct": 95.3,
+        "median_seconds_to_flag_source": 2.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "ssh_brute_force": 41,
+          "long_window_brute_force": 28
+        }
+      },
+      "v3 (8 rules)": {
+        "attacker_sources_flagged": 39,
+        "attacker_attempts_from_flagged_sources_pct": 95.3,
+        "median_seconds_to_flag_source": 2.0,
+        "legit_sources_flagged": 0,
+        "alerts_by_rule": {
+          "ssh_brute_force": 41,
+          "long_window_brute_force": 28
+        }
+      }
+    },
+    "response": {
+      "fail2ban_default": {
+        "attack_attempts_blocked_pct": 53.0,
+        "attack_attempts_reaching_sshd": 230,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 0
+      },
+      "fail2ban_strict": {
+        "attack_attempts_blocked_pct": 71.6,
+        "attack_attempts_reaching_sshd": 139,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 0
+      },
+      "this_project": {
+        "attack_attempts_blocked_pct": 55.0,
+        "attack_attempts_reaching_sshd": 220,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 0
+      },
+      "this_project+strike3": {
+        "attack_attempts_blocked_pct": 70.3,
+        "attack_attempts_reaching_sshd": 145,
+        "compromises": 0,
+        "compromises_possible": 0,
+        "legit_logins_denied": 0,
+        "legit_logins_total": 0
+      }
+    },
+    "dictionary_rule": {
+      "invalid_user_attempts": 117,
+      "with_username_logged": 0,
+      "on_shipped_list_pct": null,
+      "attacker_sources_that_tried_a_listed_name": 0,
+      "top_unlisted_names": []
+    }
+  }
+]
