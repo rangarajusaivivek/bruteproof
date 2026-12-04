@@ -51,6 +51,26 @@ should return **Failed password 145, Accepted password 34**. For v2: **220 / 49*
 If the counts are wrong or fields are empty, the timestamp or extraction didn't
 apply, so re-check the sourcetype.
 
+## Fast path: one script (after steps 1 and 2's install)
+
+Once Splunk is installed and running (step 1, but skip the manual app install and uploads):
+
+```bash
+export SPLUNK_HOME=/opt/splunk SPLUNK_USER=admin SPLUNK_PASS='<your admin password>'
+bash tools/splunk_lab_run.sh
+```
+
+It installs the app, creates `linux`, `linux_v2` and `linux_v3`, and loads each dataset once
+(it refuses to double-load). It then runs the sanity counts and `[all_alerts]` for every
+dataset through Splunk's REST search API and saves the exports to `results/splunk/`.
+Last, it runs `tools/check_splunk_export.py` on each. `PASS` means Splunk matches the
+reference engine on all three datasets, alert by alert. The script has only been tested
+against a mock Splunk (`tests/test_splunk_script.py`), so this run is its first real one.
+If anything fails, the manual steps below show where.
+
+Then take the screenshots in step 5 and commit them plus `results/splunk/`, as listed in
+`docs/splunk/README.md`.
+
 ## 3. Run each detection
 
 Open `splunk/detections.spl`. Paste each search into Search & Reporting with

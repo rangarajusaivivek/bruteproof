@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# MOCK Splunk CLI for tests only -- not Splunk. Stub: records calls; "add oneshot <file> -index <idx>" marks the index loaded
+echo "$*" >> "$MOCK_STATE/cli.log"
+if [[ "$1 $2" == "add oneshot" ]]; then idx=""; for ((i=1;i<=$#;i++)); do [[ "${!i}" == "-index" ]] && { j=$((i+1)); idx="${!j}"; }; done; echo "$3" > "$MOCK_STATE/loaded_$idx"; fi
+[[ "$1" == "version" ]] && echo "Splunk MOCK (not real Splunk)"
+exit 0

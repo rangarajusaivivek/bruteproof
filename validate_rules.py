@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from detection.engine import ALL_RULES, TIER1, TIER2, RuleConfig, max_window_counts, parse, run_rules  # noqa: E402
 
 RULESETS = {"tier1": TIER1, "tier12": TIER1 + TIER2, "all": ALL_RULES}
+RULE_LABEL = {"tier1": "v1 rule set (2 rules)", "tier12": "v2 rule set (4 rules)", "all": "v3 rule set (all 8 rules)"}
 PAGING = {"medium", "high", "critical"}
 
 
@@ -109,11 +110,18 @@ def main() -> None:
     rules = RULESETS[a.rules]
     cfg = tuned_config(a.dataset) if a.tuned else RuleConfig()
     res = score(a.dataset, rules, cfg)
-    suffix = ("" if a.rules == "all" else f"_{a.rules}") + ("_tuned" if a.tuned else "")
+    # The rule set is ALWAYS in the filename: an unsuffixed "validation_results.json" once held
+    # the 8-rule run, so a reader opening it saw v1's missed slow attack as "caught".
+    suffix = f"_{a.rules}" + ("_tuned" if a.tuned else "")
     out = a.dataset / f"validation_results{suffix}.json"
+    s = res["summary"]
+    missed = [n for n, r in res["campaigns"].items() if r["outcome"] == "FN"]
+    fps = [n for n, r in res["campaigns"].items() if r["outcome"] == "FP"]
+    res = {"headline": f"{RULE_LABEL[a.rules]}{' with context/tuning' if a.tuned else ''}: "
+                       f"{s['TP']} attacks caught, {s['FN']} missed{' (' + ', '.join(missed) + ')' if missed else ''}, "
+                       f"{s['FP']} false positive(s){' (' + ', '.join(fps) + ')' if fps else ''}", **res}
     out.write_text(json.dumps(res, indent=2))
 
-    s = res["summary"]
     print(f"\n== {res['profile']} | rules={a.rules} | tuned={a.tuned} | {res['total_events']} events ==")
     print(f"Campaigns: TP {s['TP']}  FP {s['FP']}  FN {s['FN']}  TN {s['TN']}   "
           f"attack events covered {s['attack_events_covered']}/{s['attack_events']}")

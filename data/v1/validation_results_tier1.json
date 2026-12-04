@@ -1,4 +1,5 @@
 {
+  "headline": "v1 rule set (2 rules): 2 attacks caught, 1 missed (slow_bruteforce), 0 false positive(s)",
   "dataset": "data/v1",
   "profile": "v1",
   "seed": 42,

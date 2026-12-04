@@ -1,4 +1,5 @@
 {
+  "headline": "v1 rule set (2 rules) with context/tuning: 3 attacks caught, 4 missed (botnet_root, proxy_spray_compromise, slow_bruteforce, slow_compromise), 0 false positive(s)",
   "dataset": "data/v3",
   "profile": "v3",
   "seed": 42,

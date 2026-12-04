@@ -13,6 +13,15 @@ benchmark against fail2ban.
 **Author:** Sai Vivek Rangaraju · **All data is synthetic.** Attacker and external IPs are
 RFC 5737 documentation ranges, internal IPs are RFC 1918, and every username is invented.
 
+## Verification status
+
+| Layer | Status | Evidence |
+|---|---|---|
+| Rule logic (Python reference engine) | verified | 41 tests and dataset checksums, run by CI on every push (Python 3.11–3.13) |
+| Sigma rules | convert cleanly | pySigma → Splunk conversion in CI; fixed-bin caveat measured (`detection/fixed_bin_check.py`) |
+| Real logs | measured | Loghub OpenSSH/Linux, fetched and scored in CI (`benchmark/real_data.py`) |
+| **Splunk run** | **not yet run** | `tools/splunk_lab_run.sh` is ready but has only been tested against a mock; screenshots go in `docs/splunk/` |
+
 ## The real-world problem
 
 - **Credentials are still the front door.** The 2025 Verizon DBIR puts credential abuse at
@@ -64,6 +73,13 @@ sources (`known_sources.json`, as an IdP or VPN log would supply it).
 | slow_compromise | 4 failures ~12 min apart, then a login | missed | at login | at login |
 | 6 benign scenarios | VPN egress, broken automation, remote employee, **18-person remote workforce**, traveller, workday noise | 0 FP | 0 FP | **1 FP** (traveller, kept on purpose) |
 | **Score** | | 3 TP · 4 FN | 5 TP · 2 FN | **7 TP · 0 FN · 1 FP** |
+
+**Reconciling with the original v1 report.** The v1 dataset here was *rebuilt from the report's
+written spec*; the original generated files were not preserved. Because the random gaps between
+events differ, the timings moved: brute-force detected at **34 s (report: 29 s)**, spray at
+**5m02s (report: 4m44s)**. Every outcome reproduces exactly: 2 caught, 0 false positives, 1 missed
+(the slow brute-force), 103/133 attack events covered, 83/87 and 20/30 per campaign, benign peaks
+3-vs-5 and 1-vs-10. The rebuilt measurement with the v1 rules is `data/v1/validation_results_tier1.json`.
 
 ### Ablation: each design choice earns its place (`benchmark/ablation.py`)
 
@@ -189,7 +205,7 @@ python3 -m pytest -q tests
 Python 3.11+, standard library only for the engine, `sshwatch` and benchmarks.
 pytest, pySigma and matplotlib for tests, conversion and charts.
 CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
-`data/CHECKSUMS.sha256`. It then runs 40 tests, including the v3 regression gate
+`data/CHECKSUMS.sha256`. It then runs 41 tests, including the v3 regression gate
 (no missed attacks, only the documented FP), converts all Sigma rules, and builds the Splunk app.
 
 ## Honest boundaries
@@ -197,8 +213,8 @@ CI (`.github/workflows/ci.yml`) regenerates every dataset and checks it against
 - **Mostly synthetic data.** Every v1–v3 scenario was designed by the same person who wrote the
   rules, so the 200-seed runs show stability, not generalisation. The real-log results are small
   (two 2,000-line public logs) and have no ground truth, and a honeypot can't measure false positives.
-- **Not yet run inside Splunk.** `LAB.md` plus `tools/check_splunk_export.py` turn that run into
-  a pass/fail diff. The `distributed_spray` SPL is a scheduled-search approximation of the
+- **Not yet run inside Splunk.** `tools/splunk_lab_run.sh` (LAB.md, fast path) turns that run into one
+  command with a pass/fail diff; until it has been run, no SPL here is proven on a real Splunk. The `distributed_spray` SPL is a scheduled-search approximation of the
   engine's grace logic. Emulated on all three datasets, it fires 34 s from the engine on v3,
   with no FP and nothing on v1/v2.
 - **Sigma can't express everything.** The distributed-spray grace and the known-sources lookup
@@ -247,9 +263,9 @@ deploy/honeypot/               reject-all Cowrie setup.sh, cowrie.cfg, collect.s
 sshwatch.py                    live detector + dry-run-by-default blocking hook
 sigma/                         16 rules (Linux + Windows), convert.py -> splunk/sigma_converted.spl
 splunk/                        build_app.py -> detections.spl, app (.tgz), dashboard, lookups
-tools/                         replay.py, check_splunk_export.py, build_blocklist.py, fetch_real_data.sh
+tools/                         splunk_lab_run.sh, replay.py, check_splunk_export.py, build_blocklist.py, fetch_real_data.sh
 docs/                          deploy.md, windows.md, honeypot.md, charts
-tests/                         40 tests incl. v3 regression gate and log-injection cases
+tests/                         41 tests incl. v3 regression gate and log-injection cases
 LAB.md                         Splunk lab, step by step
 ```
 
