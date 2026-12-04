@@ -3,7 +3,7 @@
 **Brute-force and password-spray detections for SSH & RDP, measured, not claimed.**
 Sigma rules, a Splunk app, a live detector (`sshwatch.py`), and a benchmark against fail2ban.
 
-[![detections](https://github.com/rangarajusaivivek/bruteproof-/actions/workflows/ci.yml/badge.svg)](https://github.com/rangarajusaivivek/bruteproof-/actions/workflows/ci.yml)
+[![detections](https://github.com/rangarajusaivivek/bruteproof/actions/workflows/ci.yml/badge.svg)](https://github.com/rangarajusaivivek/bruteproof/actions/workflows/ci.yml)
 
 Detection-as-code for credential attacks on SSH and Windows RDP: eight rules,
 each one scored against data whose ground truth is recorded before any rule runs.
