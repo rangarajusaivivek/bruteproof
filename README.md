@@ -1,4 +1,9 @@
-# Brute-Force & Password-Spray Detection: v3
+# bruteproof
+
+**Brute-force and password-spray detections for SSH & RDP, measured, not claimed.**
+Sigma rules, a Splunk app, a live detector (`sshwatch.py`), and a benchmark against fail2ban.
+
+[![detections](https://github.com/rangarajusaivivek/bruteproof-/actions/workflows/ci.yml/badge.svg)](https://github.com/rangarajusaivivek/bruteproof-/actions/workflows/ci.yml)
 
 Detection-as-code for credential attacks on SSH and Windows RDP: eight rules,
 each one scored against data whose ground truth is recorded before any rule runs.
@@ -258,3 +263,7 @@ LAB.md                         Splunk lab, step by step
 - [Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics (Zhu et al., ISSRE 2023)](https://github.com/logpai/loghub)
 - [Cowrie SSH/Telnet honeypot](https://github.com/cowrie/cowrie)
 - [Microsoft: Midnight Blizzard guidance for responders](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/)
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Loghub logs used in the real-data benchmark are not included; they are fetched from their source under Loghub's own terms (`tools/fetch_real_data.sh`).
